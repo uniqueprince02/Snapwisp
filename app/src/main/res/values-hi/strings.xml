@@ -1,0 +1,151 @@
+<resources>
+    <string name="app_name">Snapwisp</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">होम</string>
+    <string name="nav_screenshots">स्क्रीनशॉट</string>
+    <string name="nav_search">खोजें</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <!-- Home -->
+    <string name="home_subtitle">स्वच्छ गैलरी सहायक</string>
+    <string name="service_title">Snapwisp सेवा</string>
+    <string name="service_running">नए स्क्रीनशॉट की निगरानी जारी है</string>
+    <string name="service_stopped">रुका हुआ — शुरू करने के लिए टैप करें</string>
+    <string name="service_permission_needed">पहले मीडिया और ओवरले अनुमति दें</string>
+    <string name="card_deletion_time_title">स्क्रीनशॉट हटाने का समय</string>
+    <string name="card_deletion_time_desc">हर नए स्क्रीनशॉट के लिए डिफ़ॉल्ट टाइमर</string>
+    <string name="card_extra_chips_title">अतिरिक्त समय चिप्स</string>
+    <string name="card_extra_chips_desc">फ्लोटिंग पॉपअप पर दो त्वरित विकल्प</string>
+    <string name="card_scheduled_title">निर्धारित स्क्रीनशॉट</string>
+    <string name="card_scheduled_count_one">%1$d स्क्रीनशॉट हटाने के लिए कतार में</string>
+    <string name="card_scheduled_count_other">%1$d स्क्रीनशॉट हटाने के लिए कतार में</string>
+    <string name="card_scheduled_empty">अभी कोई स्क्रीनशॉट कतार में नहीं है</string>
+    <plurals name="scheduled_count_fallback">
+        <item quantity="one">%1$d स्क्रीनशॉट हटाने के लिए कतार में</item>
+        <item quantity="other">%1$d स्क्रीनशॉट हटाने के लिए कतार में</item>
+    </plurals>
+    <string name="card_stats_title">बचाई गई गैलरी जगह</string>
+    <string name="card_stats_summary">%1$d स्क्रीनशॉट हटाए गए, %2$s MB खाली हुआ</string>
+    <string name="card_health_title">अनुमति स्थिति</string>
+    <string name="health_all_ready">सभी अनुमतियाँ तैयार हैं</string>
+    <string name="health_issues_count">%1$d आइटम पर ध्यान दें</string>
+    <string name="health_fix">ठीक करें</string>
+    <string name="health_ok">तैयार</string>
+
+    <!-- Permissions -->
+    <string name="perm_media_title">मीडिया और स्क्रीनशॉट</string>
+    <string name="perm_media_desc">आपकी गैलरी से स्क्रीनशॉट पहचानें और दिखाएँ।</string>
+    <string name="perm_manage_media_title">साइलेंट डिलीट (Android 11+)</string>
+    <string name="perm_manage_media_desc">बिना सिस्टम प्रॉम्प्ट के समय समाप्त स्क्रीनशॉट अपने आप हटाएँ।</string>
+    <string name="perm_overlay_title">अन्य ऐप्स के ऊपर दिखाएँ</string>
+    <string name="perm_overlay_desc">स्क्रीनशॉट लेने के तुरंत बाद टाइमर पॉपअप दिखाएँ।</string>
+    <string name="perm_notifications_title">सूचनाएँ</string>
+    <string name="perm_notifications_desc">निगरानी सेवा को विश्वसनीय रूप से चालू रखें।</string>
+    <string name="perm_battery_title">बैटरी ऑप्टिमाइज़ेशन छूट</string>
+    <string name="perm_battery_desc">निर्धारित टाइमर को सिस्टम द्वारा बंद होने से रोकें।</string>
+    <string name="perm_exact_alarm_title">सटीक अलार्म</string>
+    <string name="perm_exact_alarm_desc">टाइमर खत्म होते ही ठीक उसी मिनट सफाई करें।</string>
+    <string name="perm_grant">अनुमति दें</string>
+    <string name="perm_open_settings">सेटिंग्स खोलें</string>
+    <string name="perm_skip">अभी छोड़ें</string>
+    <string name="perm_continue">आगे बढ़ें</string>
+    <string name="perm_finish">Snapwisp शुरू करें</string>
+
+    <!-- Overlay Popup -->
+    <string name="popup_title">Snapwisp</string>
+    <string name="popup_subtitle">चुनें कि यह स्क्रीनशॉट कब अपने आप हटे</string>
+    <string name="popup_keep">रखें</string>
+    <string name="popup_share_keep">शेयर करें और रखें</string>
+    <string name="popup_share_1h">शेयर करें और 1 घंटे बाद हटाएँ</string>
+    <string name="popup_shredding">हटाने के लिए निर्धारित…</string>
+    <string name="popup_collapse">पॉपअप बंद करें</string>
+
+    <!-- Screenshots Tab -->
+    <string name="screenshots_title">स्क्रीनशॉट</string>
+    <string name="screenshots_empty_title">कोई स्क्रीनशॉट नहीं मिला</string>
+    <string name="screenshots_empty_desc">स्क्रीनशॉट लें या गैलरी ब्राउज़ करने के लिए मीडिया अनुमति दें।</string>
+    <string name="screenshots_sync">रीफ़्रेश</string>
+    <string name="group_today">आज</string>
+    <string name="group_yesterday">कल</string>
+    <string name="selected_count">%1$d चयनित</string>
+    <string name="action_set_timer">टाइमर सेट करें</string>
+    <string name="action_cancel_timer">टाइमर रद्द करें</string>
+    <string name="action_share">शेयर करें</string>
+    <string name="action_delete_now">अभी हटाएँ</string>
+    <string name="action_keep_forever">हमेशा रखें</string>
+    <string name="status_kept">सुरक्षित</string>
+    <string name="viewer_ocr_label">पहचाना गया टेक्स्ट (ऑफ़लाइन)</string>
+    <string name="viewer_no_text">अभी कोई टेक्स्ट स्कैन नहीं हुआ</string>
+
+    <!-- Scheduled Screen -->
+    <string name="scheduled_title">निर्धारित सफाई</string>
+    <string name="scheduled_empty">आपकी सफाई कतार खाली है।</string>
+
+    <!-- Search Tab -->
+    <string name="search_title">खोजें</string>
+    <string name="search_hint">स्क्रीनशॉट में टेक्स्ट या फ़ाइल नाम खोजें…</string>
+    <string name="search_filter_all">सभी तिथियाँ</string>
+    <string name="search_filter_today">आज</string>
+    <string name="search_filter_7d">पिछले 7 दिन</string>
+    <string name="search_filter_custom">तिथि चुनें</string>
+    <string name="search_ocr_index_btn">ऑफ़लाइन टेक्स्ट स्कैन (ML Kit)</string>
+    <string name="search_ocr_indexing">डिवाइस पर %1$d/%2$d स्कैन हो रहा है…</string>
+    <string name="search_ocr_ready">ऑफ़लाइन OCR तैयार (%1$d स्कैन किए गए)</string>
+    <string name="search_empty_results">कोई मिलता-जुलता स्क्रीनशॉट नहीं मिला।</string>
+
+    <!-- Settings -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_permissions">अनुमति स्थिति और एक्सेस</string>
+    <string name="settings_walkthrough">परिचय देखें</string>
+    <string name="settings_language">भाषा</string>
+    <string name="settings_theme">थीम</string>
+    <string name="theme_dark">डार्क लिक्विड ग्लास</string>
+    <string name="theme_light">लाइट फ्रॉस्टेड ग्लास</string>
+    <string name="theme_system">सिस्टम अनुसार</string>
+    <string name="settings_delay_popup">पॉपअप 4 सेकंड देर से दिखाएँ</string>
+    <string name="settings_delay_popup_desc">स्क्रॉल स्क्रीनशॉट टूलबार को ढकने से बचाता है</string>
+    <string name="settings_auto_dismiss">पॉपअप स्वतः बंद होने पर (8s)</string>
+    <string name="auto_dismiss_keep">स्क्रीनशॉट हमेशा रखें</string>
+    <string name="auto_dismiss_default">डिफ़ॉल्ट डिलीट टाइमर लागू करें</string>
+    <string name="settings_pro">Snapwisp Pro</string>
+    <string name="settings_pro_badge">अभी मुफ़्त</string>
+    <string name="settings_about">Snapwisp के बारे में</string>
+    <string name="settings_privacy">गोपनीयता और ऑफ़लाइन गारंटी</string>
+    <string name="settings_contact">डेवलपर से संपर्क करें</string>
+    <string name="privacy_body">Snapwisp 100% ऑफ़लाइन चलता है। इसमें इंटरनेट अनुमति नहीं है, कोई एनालिटिक्स नहीं है, और सारा ML Kit OCR प्रोसेसिंग केवल आपके डिवाइस पर होता है।</string>
+    <string name="about_body">Snapwisp v1.0.0 अस्थायी टाइमर और लिक्विड ग्लास डिज़ाइन के साथ आपकी गैलरी को साफ़ रखता है।</string>
+    <string name="pro_title">Snapwisp Pro</string>
+    <string name="pro_subtitle">असीमित कस्टम समय और अतिरिक्त चिप्स — अभी सब कुछ मुफ़्त है।</string>
+    <string name="pro_cta">सभी सुविधाएँ मुफ़्त में सक्रिय</string>
+
+    <!-- Duration Picker -->
+    <string name="picker_title">अवधि चुनें</string>
+    <string name="picker_minutes">मिनट</string>
+    <string name="picker_hours">घंटे</string>
+    <string name="picker_days">दिन</string>
+    <string name="picker_save">लागू करें</string>
+    <string name="picker_cancel">रद्द करें</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_1_title">बिना अव्यवस्था के कैप्चर</string>
+    <string name="onboarding_1_body">Snapwisp आपके डिवाइस पर 100% ऑफ़लाइन रहते हुए हर नए स्क्रीनशॉट को तुरंत पहचानता है।</string>
+    <string name="onboarding_2_title">लिक्विड ग्लास टाइमर</string>
+    <string name="onboarding_2_body">10 मिनट, 45 मिनट या 3 दिन चुनें — या हमेशा सहेजने के लिए रखें पर टैप करें।</string>
+    <string name="onboarding_3_title">पूर्णतः निजी</string>
+    <string name="onboarding_3_body">कोई नेटवर्क या क्लाउड अपलोड नहीं। समय समाप्त होते ही स्क्रीनशॉट अपने आप हट जाते हैं।</string>
+    <string name="onboarding_next">आगे</string>
+    <string name="onboarding_skip">छोड़ें</string>
+    <string name="onboarding_get_started">अनुमतियाँ सेट करें</string>
+
+    <!-- Foreground Service Notification -->
+    <string name="notif_channel_monitor">स्क्रीनशॉट निगरानी</string>
+    <string name="notif_channel_monitor_desc">नए स्क्रीनशॉट के बाद टाइमर पॉपअप दिखाने के लिए सक्रिय।</string>
+    <string name="notif_channel_cleanup">निर्धारित सफाई</string>
+    <string name="notif_channel_cleanup_desc">स्क्रीनशॉट हटाने की पुष्टि आवश्यक होने पर सूचना।</string>
+    <string name="notif_monitor_title">Snapwisp सक्रिय है</string>
+    <string name="notif_monitor_text">नए स्क्रीनशॉट के लिए तैयार</string>
+    <string name="notif_stop">रोकें</string>
+    <string name="notif_confirm_delete_title">स्क्रीनशॉट हटाने की पुष्टि करें</string>
+    <string name="notif_confirm_delete_text">%1$s हटाने की अनुमति देने के लिए टैप करें</string>
+</resources>

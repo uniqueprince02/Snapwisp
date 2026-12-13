@@ -1,0 +1,151 @@
+<resources>
+    <string name="app_name">Snapwisp</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">ಮುಖಪುಟ</string>
+    <string name="nav_screenshots">ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳು</string>
+    <string name="nav_search">ಹುಡುಕಿ</string>
+    <string name="nav_settings">ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+
+    <!-- Home -->
+    <string name="home_subtitle">ಸ್ವಚ್ಛ ಗ್ಯಾಲರಿ ಸಹಾಯಕ</string>
+    <string name="service_title">Snapwisp ಸೇವೆ</string>
+    <string name="service_running">ಹೊಸ ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳನ್ನು ಗಮನಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="service_stopped">ವಿರಾಮಗೊಂಡಿದೆ — ಪ್ರಾರಂಭಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="service_permission_needed">ಮೊದಲು ಮೀಡಿಯಾ ಮತ್ತು ಓವರ್‌ಲೇ ಅನುಮತಿ ನೀಡಿ</string>
+    <string name="card_deletion_time_title">ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಅಳಿಸುವ ಸಮಯ</string>
+    <string name="card_deletion_time_desc">ಪ್ರತಿ ಹೊಸ ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗೆ ಡೀಫಾಲ್ಟ್ ಟೈಮರ್</string>
+    <string name="card_extra_chips_title">ಹೆಚ್ಚುವರಿ ಸಮಯ ಚಿಪ್‌ಗಳು</string>
+    <string name="card_extra_chips_desc">ನಿಮ್ಮ ಪಾಪ್‌ಅಪ್‌ನಲ್ಲಿ ಎರಡು ತ್ವರಿತ ಆಯ್ಕೆಗಳು</string>
+    <string name="card_scheduled_title">ನಿಗದಿತ ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳು</string>
+    <string name="card_scheduled_count_one">%1$d ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಅಳಿಸಲು ಕಾಯುತ್ತಿದೆ</string>
+    <string name="card_scheduled_count_other">%1$d ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳು ಅಳಿಸಲು ಕಾಯುತ್ತಿವೆ</string>
+    <string name="card_scheduled_empty">ಸದ್ಯಕ್ಕೆ ಯಾವುದೇ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಸರತಿಯಲ್ಲಿಲ್ಲ</string>
+    <plurals name="scheduled_count_fallback">
+        <item quantity="one">%1$d ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಅಳಿಸಲು ಕಾಯುತ್ತಿದೆ</item>
+        <item quantity="other">%1$d ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳು ಅಳಿಸಲು ಕಾಯುತ್ತಿವೆ</item>
+    </plurals>
+    <string name="card_stats_title">ಉಳಿಸಿದ ಗ್ಯಾಲರಿ ಸ್ಥಳ</string>
+    <string name="card_stats_summary">%1$d ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳನ್ನು ಅಳಿಸಿ, %2$s MB ಉಳಿಸಲಾಗಿದೆ</string>
+    <string name="card_health_title">ಅನುಮತಿ ಸ್ಥಿತಿ</string>
+    <string name="health_all_ready">ಎಲ್ಲಾ ಅನುಮತಿಗಳು ಸಿದ್ಧವಾಗಿವೆ</string>
+    <string name="health_issues_count">%1$d ಅಂಶಗಳಿಗೆ ಗಮನ ಬೇಕು</string>
+    <string name="health_fix">ಸರಿಪಡಿಸಿ</string>
+    <string name="health_ok">ಸಿದ್ಧ</string>
+
+    <!-- Permissions -->
+    <string name="perm_media_title">ಮೀಡಿಯಾ ಮತ್ತು ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳು</string>
+    <string name="perm_media_desc">ನಿಮ್ಮ ಗ್ಯಾಲರಿಯಿಂದ ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳನ್ನು ಗುರುತಿಸಿ ತೋರಿಸಿ.</string>
+    <string name="perm_manage_media_title">ನೇರ ಅಳಿಸುವಿಕೆ (Android 11+)</string>
+    <string name="perm_manage_media_desc">ಸಿಸ್ಟಮ್ ಪ್ರಾಂಪ್ಟ್ ಇಲ್ಲದೆ ಸಮಯ ಮೀರಿದ ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳನ್ನು ಅಳಿಸಿ.</string>
+    <string name="perm_overlay_title">ಇತರ ಆ್ಯಪ್‌ಗಳ ಮೇಲೆ ತೋರಿಸಿ</string>
+    <string name="perm_overlay_desc">ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತೆಗೆದ ತಕ್ಷಣ ಟೈಮರ್ ಪಾಪ್‌ಅಪ್ ತೋರಿಸಿ.</string>
+    <string name="perm_notifications_title">ಅಧಿಸೂಚನೆಗಳು</string>
+    <string name="perm_notifications_desc">ಹಿನ್ನೆಲೆ ಸೇವೆಯನ್ನು ವಿಶ್ವಾಸಾರ್ಹವಾಗಿ ಚಾಲನೆಯಲ್ಲಿಡಿ.</string>
+    <string name="perm_battery_title">ಬ್ಯಾಟರಿ ಆಪ್ಟಿಮೈಸೇಶನ್ ವಿನಾಯಿತಿ</string>
+    <string name="perm_battery_desc">ನಿಗದಿತ ಟೈಮರ್‌ಗಳನ್ನು ಸಿಸ್ಟಮ್ ನಿಲ್ಲಿಸದಂತೆ ತಡೆಯಿರಿ.</string>
+    <string name="perm_exact_alarm_title">ನಿಖರ ಅಲಾರಾಂಗಳು</string>
+    <string name="perm_exact_alarm_desc">ಟೈಮರ್ ಮುಗಿದ ನಿಖರ ನಿಮಿಷದಲ್ಲಿ ಅಳಿಸುವಿಕೆಯನ್ನು ಪ್ರಾರಂಭಿಸಿ.</string>
+    <string name="perm_grant">ಅನುಮತಿಸಿ</string>
+    <string name="perm_open_settings">ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ</string>
+    <string name="perm_skip">ಈಗ ಬಿಟ್ಟುಬಿಡಿ</string>
+    <string name="perm_continue">ಮುಂದುವರಿಸಿ</string>
+    <string name="perm_finish">Snapwisp ಪ್ರಾರಂಭಿಸಿ</string>
+
+    <!-- Overlay Popup -->
+    <string name="popup_title">Snapwisp</string>
+    <string name="popup_subtitle">ಈ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಯಾವಾಗ ಅಳಿಸಬೇಕು</string>
+    <string name="popup_keep">ಇರಿಸಿ</string>
+    <string name="popup_share_keep">ಹಂಚಿ ಮತ್ತು ಇರಿಸಿ</string>
+    <string name="popup_share_1h">ಹಂಚಿ ಮತ್ತು 1 ಗಂಟೆಯ ನಂತರ ಅಳಿಸಿ</string>
+    <string name="popup_shredding">ಅಳಿಸಲು ನಿಗದಿಯಾಗಿದೆ…</string>
+    <string name="popup_collapse">ಪಾಪ್‌ಅಪ್ ಕುಗ್ಗಿಸಿ</string>
+
+    <!-- Screenshots Tab -->
+    <string name="screenshots_title">ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳು</string>
+    <string name="screenshots_empty_title">ಯಾವುದೇ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಕಂಡುಬಂದಿಲ್ಲ</string>
+    <string name="screenshots_empty_desc">ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತೆಗೆಯಿರಿ ಅಥವಾ ಗ್ಯಾಲರಿ ನೋಡಲು ಮೀಡಿಯಾ ಅನುಮತಿ ನೀಡಿ.</string>
+    <string name="screenshots_sync">ರಿಫ್ರೆಶ್</string>
+    <string name="group_today">ಇಂದು</string>
+    <string name="group_yesterday">ನಿನ್ನೆ</string>
+    <string name="selected_count">%1$d ಆಯ್ಕೆಯಾಗಿದೆ</string>
+    <string name="action_set_timer">ಟೈಮರ್ ಹೊಂದಿಸಿ</string>
+    <string name="action_cancel_timer">ಟೈಮರ್ ರದ್ದುಮಾಡಿ</string>
+    <string name="action_share">ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="action_delete_now">ಈಗಲೇ ಅಳಿಸಿ</string>
+    <string name="action_keep_forever">ಶಾಶ್ವತವಾಗಿ ಇರಿಸಿ</string>
+    <string name="status_kept">ಸುರಕ್ಷಿತ</string>
+    <string name="viewer_ocr_label">ಗುರುತಿಸಿದ ಪಠ್ಯ (ಆಫ್‌ಲೈನ್)</string>
+    <string name="viewer_no_text">ಪಠ್ಯ ಇನ್ನೂ ಸ್ಕ್ಯಾನ್ ಆಗಿಲ್ಲ</string>
+
+    <!-- Scheduled Screen -->
+    <string name="scheduled_title">ನಿಗದಿತ ಸ್ವಚ್ಛತೆ</string>
+    <string name="scheduled_empty">ನಿಮ್ಮ ಸ್ವಚ್ಛತಾ ಸರತಿ ಖಾಲಿಯಾಗಿದೆ.</string>
+
+    <!-- Search Tab -->
+    <string name="search_title">ಹುಡುಕಿ</string>
+    <string name="search_hint">ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಒಳಗಿನ ಪಠ್ಯ ಅಥವಾ ಫೈಲ್ ಹೆಸರು ಹುಡುಕಿ…</string>
+    <string name="search_filter_all">ಎಲ್ಲಾ ದಿನಾಂಕಗಳು</string>
+    <string name="search_filter_today">ಇಂದು</string>
+    <string name="search_filter_7d">ಕಳೆದ 7 ದಿನಗಳು</string>
+    <string name="search_filter_custom">ದಿನಾಂಕ ಆರಿಸಿ</string>
+    <string name="search_ocr_index_btn">ಆಫ್‌ಲೈನ್ ಪಠ್ಯ ಸ್ಕ್ಯಾನ್ (ML Kit)</string>
+    <string name="search_ocr_indexing">ಸಾಧನದಲ್ಲಿ %1$d/%2$d ಸ್ಕ್ಯಾನ್ ಆಗುತ್ತಿದೆ…</string>
+    <string name="search_ocr_ready">ಆಫ್‌ಲೈನ್ OCR ಸಿದ್ಧವಾಗಿದೆ (%1$d ಸ್ಕ್ಯಾನ್ ಮಾಡಲಾಗಿದೆ)</string>
+    <string name="search_empty_results">ಹೊಂದಾಣಿಕೆಯ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಕಂಡುಬಂದಿಲ್ಲ.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+    <string name="settings_permissions">ಅನುಮತಿ ಸ್ಥಿತಿ ಮತ್ತು ಪ್ರವೇಶ</string>
+    <string name="settings_walkthrough">ಮಾರ್ಗದರ್ಶಿ ನೋಡಿ</string>
+    <string name="settings_language">ಭಾಷೆ</string>
+    <string name="settings_theme">ವಿನ್ಯಾಸ</string>
+    <string name="theme_dark">ಡಾರ್ಕ್ ಲಿಕ್ವಿಡ್ ಗ್ಲಾಸ್</string>
+    <string name="theme_light">ಲೈಟ್ ಫ್ರಾಸ್ಟೆಡ್ ಗ್ಲಾಸ್</string>
+    <string name="theme_system">ಸಿಸ್ಟಮ್ ಅನುಸರಿಸಿ</string>
+    <string name="settings_delay_popup">ಪಾಪ್‌ಅಪ್ 4 ಸೆಕೆಂಡ್ ತಡವಾಗಿ ತೋರಿಸಿ</string>
+    <string name="settings_delay_popup_desc">ಸ್ಕ್ರಾಲ್ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಟೂಲ್‌ಬಾರ್‌ಗೆ ಅಡ್ಡಿಯಾಗದಂತೆ ತಡೆಯುತ್ತದೆ</string>
+    <string name="settings_auto_dismiss">ಪಾಪ್‌ಅಪ್ ಸ್ವಯಂ ಮುಚ್ಚಿದಾಗ (8s)</string>
+    <string name="auto_dismiss_keep">ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಶಾಶ್ವತವಾಗಿ ಇರಿಸಿ</string>
+    <string name="auto_dismiss_default">ಡೀಫಾಲ್ಟ್ ಅಳಿಸುವ ಟೈಮರ್ ಅನ್ವಯಿಸಿ</string>
+    <string name="settings_pro">Snapwisp Pro</string>
+    <string name="settings_pro_badge">ಸದ್ಯಕ್ಕೆ ಉಚಿತ</string>
+    <string name="settings_about">Snapwisp ಕುರಿತು</string>
+    <string name="settings_privacy">ಗೌಪ್ಯತೆ ಮತ್ತು ಆಫ್‌ಲೈನ್ ಖಾತರಿ</string>
+    <string name="settings_contact">ಡೆವಲಪರ್ ಸಂಪರ್ಕಿಸಿ</string>
+    <string name="privacy_body">Snapwisp 100% ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ. ಇದಕ್ಕೆ ಇಂಟರ್ನೆಟ್ ಅನುಮತಿಯಿಲ್ಲ, ಯಾವುದೇ ಅನಾಲಿಟಿಕ್ಸ್ ಇಲ್ಲ ಮತ್ತು ಎಲ್ಲಾ ML Kit OCR ಪ್ರಕ್ರಿಯೆಗಳು ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ನಡೆಯುತ್ತವೆ.</string>
+    <string name="about_body">Snapwisp v1.0.0 ತಾತ್ಕಾಲಿಕ ಟೈಮರ್‌ಗಳು ಮತ್ತು ಲಿಕ್ವಿಡ್ ಗ್ಲಾಸ್ ವಿನ್ಯಾಸದೊಂದಿಗೆ ನಿಮ್ಮ ಗ್ಯಾಲರಿಯನ್ನು ಸ್ವಚ್ಛವಾಗಿಡುತ್ತದೆ.</string>
+    <string name="pro_title">Snapwisp Pro</string>
+    <string name="pro_subtitle">ಅನಿಯಮಿತ ಕಸ್ಟಮ್ ಸಮಯಗಳು ಮತ್ತು ಹೆಚ್ಚುವರಿ ಚಿಪ್‌ಗಳು — ಸದ್ಯಕ್ಕೆ ಎಲ್ಲವೂ ಉಚಿತವಾಗಿದೆ.</string>
+    <string name="pro_cta">ಎಲ್ಲಾ ವೈಶಿಷ್ಟ್ಯಗಳು ಉಚಿತವಾಗಿ ಲಭ್ಯ</string>
+
+    <!-- Duration Picker -->
+    <string name="picker_title">ಅವಧಿ ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="picker_minutes">ನಿಮಿಷಗಳು</string>
+    <string name="picker_hours">ಗಂಟೆಗಳು</string>
+    <string name="picker_days">ದಿನಗಳು</string>
+    <string name="picker_save">ಅನ್ವಯಿಸಿ</string>
+    <string name="picker_cancel">ರದ್ದುಮಾಡಿ</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_1_title">ಅಸ್ತವ್ಯಸ್ತತೆ ಇಲ್ಲದ ಕ್ಯಾಪ್ಚರ್</string>
+    <string name="onboarding_1_body">Snapwisp ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ 100% ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಪ್ರತಿ ಹೊಸ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಅನ್ನು ತಕ್ಷಣ ಗುರುತಿಸುತ್ತದೆ.</string>
+    <string name="onboarding_2_title">ಲಿಕ್ವಿಡ್ ಗ್ಲಾಸ್ ಟೈಮರ್</string>
+    <string name="onboarding_2_body">10 ನಿಮಿಷ, 45 ನಿಮಿಷ ಅಥವಾ 3 ದಿನ ಆಯ್ಕೆಮಾಡಿ — ಅಥವಾ ಶಾಶ್ವತವಾಗಿ ಉಳಿಸಲು ಇರಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="onboarding_3_title">ವಿನ್ಯಾಸದಲ್ಲೇ ಗೌಪ್ಯತೆ</string>
+    <string name="onboarding_3_body">ನೆಟ್‌ವರ್ಕ್ ಪ್ರವೇಶವಿಲ್ಲ, ಕ್ಲೌಡ್ ಅಪ್‌ಲೋಡ್ ಇಲ್ಲ. ಸಮಯ ಮುಗಿದಾಗ ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಕಣ್ಮರೆಯಾಗುತ್ತವೆ.</string>
+    <string name="onboarding_next">ಮುಂದೆ</string>
+    <string name="onboarding_skip">ಬಿಟ್ಟುಬಿಡಿ</string>
+    <string name="onboarding_get_started">ಅನುಮತಿಗಳನ್ನು ಹೊಂದಿಸಿ</string>
+
+    <!-- Foreground Service Notification -->
+    <string name="notif_channel_monitor">ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ವೀಕ್ಷಕ</string>
+    <string name="notif_channel_monitor_desc">ಹೊಸ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ನಂತರ ಟೈಮರ್ ಪಾಪ್‌ಅಪ್ ತೋರಿಸಲು ಸಕ್ರಿಯವಾಗಿದೆ.</string>
+    <string name="notif_channel_cleanup">ನಿಗದಿತ ಸ್ವಚ್ಛತೆ</string>
+    <string name="notif_channel_cleanup_desc">ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಅಳಿಸಲು ಅನುಮೋದನೆ ಬೇಕಾದಾಗ ಅಧಿಸೂಚನೆ.</string>
+    <string name="notif_monitor_title">Snapwisp ವೀಕ್ಷಿಸುತ್ತಿದೆ</string>
+    <string name="notif_monitor_text">ಹೊಸ ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳಿಗೆ ಸಿದ್ಧವಾಗಿದೆ</string>
+    <string name="notif_stop">ವಿರಾಮ</string>
+    <string name="notif_confirm_delete_title">ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಅಳಿಸುವಿಕೆಯನ್ನು ದೃಢೀಕರಿಸಿ</string>
+    <string name="notif_confirm_delete_text">%1$s ಅಳಿಸಲು ಅನುಮೋದಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+</resources>

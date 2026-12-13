@@ -1,0 +1,151 @@
+<resources>
+    <string name="app_name">Snapwisp</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_screenshots">Screenshots</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Home -->
+    <string name="home_subtitle">Ephemeral gallery keeper</string>
+    <string name="service_title">Snapwisp Service</string>
+    <string name="service_running">Watching for new screenshots</string>
+    <string name="service_stopped">Paused — tap to start watching</string>
+    <string name="service_permission_needed">Grant media &amp; overlay access first</string>
+    <string name="card_deletion_time_title">Screenshot Deletion Time</string>
+    <string name="card_deletion_time_desc">Default timer offered on every new screenshot</string>
+    <string name="card_extra_chips_title">Extra Time Chips</string>
+    <string name="card_extra_chips_desc">Two quick chips on your floating popup</string>
+    <string name="card_scheduled_title">Scheduled Screenshots</string>
+    <string name="card_scheduled_count_one">%1$d screenshot queued for cleanup</string>
+    <string name="card_scheduled_count_other">%1$d screenshots queued for cleanup</string>
+    <string name="card_scheduled_empty">No screenshots queued right now</string>
+    <plurals name="scheduled_count_fallback">
+        <item quantity="one">%1$d screenshot queued for cleanup</item>
+        <item quantity="other">%1$d screenshots queued for cleanup</item>
+    </plurals>
+    <string name="card_stats_title">Gallery Space Reclaimed</string>
+    <string name="card_stats_summary">%1$d screenshots deleted, freeing up %2$s MB</string>
+    <string name="card_health_title">Permission Health</string>
+    <string name="health_all_ready">All systems optimal</string>
+    <string name="health_issues_count">%1$d items need attention</string>
+    <string name="health_fix">Fix</string>
+    <string name="health_ok">Ready</string>
+
+    <!-- Permissions -->
+    <string name="perm_media_title">Media &amp; Screenshots</string>
+    <string name="perm_media_desc">Detect and display screenshots from your gallery.</string>
+    <string name="perm_manage_media_title">Silent Deletion (Android 11+)</string>
+    <string name="perm_manage_media_desc">Delete expired screenshots automatically without system prompts.</string>
+    <string name="perm_overlay_title">Display Over Other Apps</string>
+    <string name="perm_overlay_desc">Show the quick timer popup right after you take a screenshot.</string>
+    <string name="perm_notifications_title">Notifications</string>
+    <string name="perm_notifications_desc">Keep the low-priority watcher running reliably.</string>
+    <string name="perm_battery_title">Battery Optimization Exemption</string>
+    <string name="perm_battery_desc">Prevent the system from stopping your scheduled timers.</string>
+    <string name="perm_exact_alarm_title">Exact Alarms</string>
+    <string name="perm_exact_alarm_desc">Trigger cleanup at the exact minute a timer ends.</string>
+    <string name="perm_grant">Allow</string>
+    <string name="perm_open_settings">Open Settings</string>
+    <string name="perm_skip">Skip for now</string>
+    <string name="perm_continue">Continue</string>
+    <string name="perm_finish">Start Using Snapwisp</string>
+
+    <!-- Overlay Popup -->
+    <string name="popup_title">Snapwisp</string>
+    <string name="popup_subtitle">Set when this screenshot deletes automatically</string>
+    <string name="popup_keep">Keep</string>
+    <string name="popup_share_keep">Share &amp; Keep</string>
+    <string name="popup_share_1h">Share &amp; Delete after 1 hour</string>
+    <string name="popup_shredding">Scheduled to vanish…</string>
+    <string name="popup_collapse">Collapse popup</string>
+
+    <!-- Screenshots Tab -->
+    <string name="screenshots_title">Screenshots</string>
+    <string name="screenshots_empty_title">No screenshots found</string>
+    <string name="screenshots_empty_desc">Take a screenshot or grant media access to browse and schedule cleanup.</string>
+    <string name="screenshots_sync">Refresh</string>
+    <string name="group_today">Today</string>
+    <string name="group_yesterday">Yesterday</string>
+    <string name="selected_count">%1$d selected</string>
+    <string name="action_set_timer">Set Timer</string>
+    <string name="action_cancel_timer">Cancel Timer</string>
+    <string name="action_share">Share</string>
+    <string name="action_delete_now">Delete Now</string>
+    <string name="action_keep_forever">Keep Forever</string>
+    <string name="status_kept">Kept</string>
+    <string name="viewer_ocr_label">Recognized Text (On-Device)</string>
+    <string name="viewer_no_text">No text indexed yet</string>
+
+    <!-- Scheduled Screen -->
+    <string name="scheduled_title">Scheduled Cleanup</string>
+    <string name="scheduled_empty">Your cleanup queue is empty.</string>
+
+    <!-- Search Tab -->
+    <string name="search_title">Search</string>
+    <string name="search_hint">Search text inside screenshots or filename…</string>
+    <string name="search_filter_all">All Dates</string>
+    <string name="search_filter_today">Today</string>
+    <string name="search_filter_7d">Last 7 Days</string>
+    <string name="search_filter_custom">Pick Date</string>
+    <string name="search_ocr_index_btn">Scan Text Offline (ML Kit)</string>
+    <string name="search_ocr_indexing">Scanning %1$d/%2$d screenshots on device…</string>
+    <string name="search_ocr_ready">On-device OCR ready (%1$d indexed)</string>
+    <string name="search_empty_results">No matching screenshots found.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_permissions">Permission Health &amp; Access</string>
+    <string name="settings_walkthrough">Watch Walkthrough</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_theme">Appearance</string>
+    <string name="theme_dark">Dark Liquid Glass</string>
+    <string name="theme_light">Light Frosted Glass</string>
+    <string name="theme_system">Follow System</string>
+    <string name="settings_delay_popup">Delay popup 4 seconds</string>
+    <string name="settings_delay_popup_desc">Avoid blocking the system scroll-capture toolbar</string>
+    <string name="settings_auto_dismiss">Popup auto-dismiss (8s)</string>
+    <string name="auto_dismiss_keep">Keep screenshot forever</string>
+    <string name="auto_dismiss_default">Apply default deletion timer</string>
+    <string name="settings_pro">Snapwisp Pro</string>
+    <string name="settings_pro_badge">Free for now</string>
+    <string name="settings_about">About Snapwisp</string>
+    <string name="settings_privacy">Privacy &amp; Offline Guarantee</string>
+    <string name="settings_contact">Contact Developer</string>
+    <string name="privacy_body">Snapwisp runs 100% offline. It declares NO internet permission, sends NO analytics or crash telemetry, and processes all screenshot indexing and ML Kit OCR text recognition exclusively on your device.</string>
+    <string name="about_body">Snapwisp v1.0.0 keeps your photo gallery clutter-free with ephemeral screenshot timers and liquid glass clarity.</string>
+    <string name="pro_title">Snapwisp Pro</string>
+    <string name="pro_subtitle">Unlimited custom durations, unlimited quick chips, and smart auto-rules — everything is unlocked free for now.</string>
+    <string name="pro_cta">All Features Unlocked Free</string>
+
+    <!-- Duration Picker -->
+    <string name="picker_title">Choose Duration</string>
+    <string name="picker_minutes">Minutes</string>
+    <string name="picker_hours">Hours</string>
+    <string name="picker_days">Days</string>
+    <string name="picker_save">Apply</string>
+    <string name="picker_cancel">Cancel</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_1_title">Capture Without Clutter</string>
+    <string name="onboarding_1_body">Snapwisp quietly notices every new screenshot the moment you take it—100% offline on your device.</string>
+    <string name="onboarding_2_title">Floating Liquid Glass Timer</string>
+    <string name="onboarding_2_body">Pick a quick expiry timer like 10 min, 45 min, or 3 days—or tap Keep to save it forever.</string>
+    <string name="onboarding_3_title">Private By Design</string>
+    <string name="onboarding_3_body">Zero network access, zero cloud uploads. Expired screenshots vanish automatically right on schedule.</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_get_started">Set Up Permissions</string>
+
+    <!-- Foreground Service Notification -->
+    <string name="notif_channel_monitor">Screenshot Watcher</string>
+    <string name="notif_channel_monitor_desc">Keeps Snapwisp ready to show the timer popup after you capture a screenshot.</string>
+    <string name="notif_channel_cleanup">Scheduled Cleanup</string>
+    <string name="notif_channel_cleanup_desc">Notifications when Android requires confirmation to remove expired screenshots.</string>
+    <string name="notif_monitor_title">Snapwisp is watching</string>
+    <string name="notif_monitor_text">Ready to auto-time new screenshots</string>
+    <string name="notif_stop">Pause</string>
+    <string name="notif_confirm_delete_title">Confirm screenshot cleanup</string>
+    <string name="notif_confirm_delete_text">Tap to approve deleting expired screenshot %1$s</string>
+</resources>

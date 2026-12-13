@@ -1,0 +1,6 @@
+{
+  "name": "Snapwisp",
+  "description": "Offline auto-expiring screenshot manager with liquid glass overlay popup, scheduled deletion, and on-device OCR search.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
