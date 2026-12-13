@@ -1,7 +1,9 @@
 package com.example.ui.theme
 
+import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
@@ -9,9 +11,12 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
 
 enum class ThemeMode {
     DARK,
@@ -144,7 +149,7 @@ private val SnapwispShapes = Shapes(
 
 @Composable
 fun SnapwispTheme(
-    themeMode: ThemeMode = ThemeMode.DARK,
+    themeMode: ThemeMode = ThemeMode.SYSTEM,
     content: @Composable () -> Unit
 ) {
     val isDark = when (themeMode) {
@@ -155,12 +160,31 @@ fun SnapwispTheme(
     val colorScheme = if (isDark) DarkColorScheme else LightColorScheme
     val glassPalette = if (isDark) DarkGlassPalette else LightGlassPalette
 
-    CompositionLocalProvider(LocalSnapwispGlass provides glassPalette) {
+    val view = LocalView.current
+    if (!view.isInEditMode) {
+        SideEffect {
+            val window = (view.context as? Activity)?.window
+            if (window != null) {
+                WindowCompat.getInsetsController(window, view).apply {
+                    isAppearanceLightStatusBars = !isDark
+                    isAppearanceLightNavigationBars = !isDark
+                }
+            }
+        }
+    }
+
+    CompositionLocalProvider(
+        LocalSnapwispGlass provides glassPalette
+    ) {
         MaterialTheme(
             colorScheme = colorScheme,
             typography = SnapwispTypography,
-            shapes = SnapwispShapes,
-            content = content
-        )
+            shapes = SnapwispShapes
+        ) {
+            CompositionLocalProvider(
+                LocalContentColor provides colorScheme.onBackground,
+                content = content
+            )
+        }
     }
 }

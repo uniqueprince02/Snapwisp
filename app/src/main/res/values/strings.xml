@@ -97,9 +97,11 @@
     <!-- Settings -->
     <string name="settings_title">Settings</string>
     <string name="settings_permissions">Permission Health &amp; Access</string>
-    <string name="settings_walkthrough">Watch Walkthrough</string>
     <string name="settings_language">Language</string>
     <string name="settings_theme">Appearance</string>
+    <string name="theme_follow_device">Follow device preference</string>
+    <string name="theme_follow_device_desc">Switch automatically between dark and light mode</string>
+    <string name="theme_dark_toggle">Dark mode</string>
     <string name="theme_dark">Dark Liquid Glass</string>
     <string name="theme_light">Light Frosted Glass</string>
     <string name="theme_system">Follow System</string>

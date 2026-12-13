@@ -284,9 +284,6 @@ fun SnapwispRoot(
                             prefs = prefs,
                             onBack = { navController.popBackStack() },
                             onOpenPermissions = { showPermissionDialog = true },
-                            onWatchWalkthrough = {
-                                navController.navigate(OnboardingRoute(walkthroughOnly = true))
-                            },
                             onOpenPro = { navController.navigate(ProRoute) },
                             onSelectLanguage = { lang ->
                                 viewModel.setLanguage(lang, context)

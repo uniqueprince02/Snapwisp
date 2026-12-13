@@ -3,6 +3,7 @@ package com.example.ui.screens.settings
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,7 +31,6 @@ import androidx.compose.material.icons.rounded.HealthAndSafety
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.PlayCircleOutline
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -70,7 +70,6 @@ fun SettingsScreen(
     prefs: SnapwispPreferences,
     onBack: () -> Unit,
     onOpenPermissions: () -> Unit,
-    onWatchWalkthrough: () -> Unit,
     onOpenPro: () -> Unit,
     onSelectLanguage: (AppLanguage) -> Unit,
     onSelectTheme: (ThemeMode) -> Unit,
@@ -155,22 +154,13 @@ fun SettingsScreen(
                     }
                 }
 
-                // Permission Health + Walkthrough
+                // Permission Health
                 item {
                     SettingsActionRow(
                         icon = Icons.Rounded.HealthAndSafety,
                         title = stringResource(R.string.settings_permissions),
                         onClick = onOpenPermissions,
                         testTag = "settings_permissions_row"
-                    )
-                }
-
-                item {
-                    SettingsActionRow(
-                        icon = Icons.Rounded.PlayCircleOutline,
-                        title = stringResource(R.string.settings_walkthrough),
-                        onClick = onWatchWalkthrough,
-                        testTag = "settings_walkthrough_row"
                     )
                 }
 
@@ -284,13 +274,22 @@ fun SettingsScreen(
                     }
                 }
 
-                // Appearance / Theme selector
+                // Appearance / Theme switches (Auto by Device Preference + Dark Mode switch toggle)
                 item {
+                    val followDevice = prefs.themeMode == ThemeMode.SYSTEM
+                    val systemDark = isSystemInDarkTheme()
+                    val isDarkEffective = when (prefs.themeMode) {
+                        ThemeMode.DARK -> true
+                        ThemeMode.LIGHT -> false
+                        ThemeMode.SYSTEM -> systemDark
+                    }
+
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
                             .liquidGlassSurface(shape = RoundedCornerShape(22.dp))
-                            .padding(16.dp)
+                            .padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
@@ -301,27 +300,77 @@ fun SettingsScreen(
                             Spacer(modifier = Modifier.width(10.dp))
                             Text(
                                 text = stringResource(R.string.settings_theme),
-                                style = MaterialTheme.typography.titleSmall
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                         }
-                        Spacer(modifier = Modifier.height(10.dp))
+
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    if (followDevice) {
+                                        onSelectTheme(if (systemDark) ThemeMode.DARK else ThemeMode.LIGHT)
+                                    } else {
+                                        onSelectTheme(ThemeMode.SYSTEM)
+                                    }
+                                },
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            LiquidGlassChip(
-                                label = stringResource(R.string.theme_dark),
-                                selected = prefs.themeMode == ThemeMode.DARK,
-                                onClick = { onSelectTheme(ThemeMode.DARK) },
-                                modifier = Modifier.weight(1f),
-                                testTag = "theme_chip_dark"
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = stringResource(R.string.theme_follow_device),
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Text(
+                                    text = stringResource(R.string.theme_follow_device_desc),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Switch(
+                                checked = followDevice,
+                                onCheckedChange = { follow ->
+                                    if (follow) {
+                                        onSelectTheme(ThemeMode.SYSTEM)
+                                    } else {
+                                        onSelectTheme(if (systemDark) ThemeMode.DARK else ThemeMode.LIGHT)
+                                    }
+                                },
+                                colors = SwitchDefaults.colors(
+                                    checkedThumbColor = Color.White,
+                                    checkedTrackColor = glass.highlightChipStart
+                                ),
+                                modifier = Modifier.testTag("theme_follow_device_switch")
                             )
-                            LiquidGlassChip(
-                                label = stringResource(R.string.theme_light),
-                                selected = prefs.themeMode == ThemeMode.LIGHT,
-                                onClick = { onSelectTheme(ThemeMode.LIGHT) },
-                                modifier = Modifier.weight(1f),
-                                testTag = "theme_chip_light"
+                        }
+
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    onSelectTheme(if (isDarkEffective) ThemeMode.LIGHT else ThemeMode.DARK)
+                                },
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = stringResource(R.string.theme_dark_toggle),
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.weight(1f)
+                            )
+                            Switch(
+                                checked = isDarkEffective,
+                                onCheckedChange = { dark ->
+                                    onSelectTheme(if (dark) ThemeMode.DARK else ThemeMode.LIGHT)
+                                },
+                                colors = SwitchDefaults.colors(
+                                    checkedThumbColor = Color.White,
+                                    checkedTrackColor = glass.highlightChipStart
+                                ),
+                                modifier = Modifier.testTag("theme_dark_mode_switch")
                             )
                         }
                     }
@@ -352,9 +401,10 @@ fun SettingsScreen(
                     SettingsActionRow(
                         icon = Icons.Rounded.Email,
                         title = stringResource(R.string.settings_contact),
+                        subtitle = "uniqueprince0002@gmail.com",
                         onClick = {
                             val mailIntent = Intent(Intent.ACTION_SENDTO).apply {
-                                data = Uri.parse("mailto:support@snapwisp.app")
+                                data = Uri.parse("mailto:uniqueprince0002@gmail.com")
                                 putExtra(Intent.EXTRA_SUBJECT, "Snapwisp Feedback (v1.0.0)")
                             }
                             runCatching { context.startActivity(mailIntent) }
@@ -453,6 +503,7 @@ fun ProStubScreen(onBack: () -> Unit) {
 private fun SettingsActionRow(
     icon: ImageVector,
     title: String,
+    subtitle: String? = null,
     onClick: () -> Unit,
     testTag: String
 ) {
@@ -471,11 +522,20 @@ private fun SettingsActionRow(
             tint = MaterialTheme.colorScheme.primary
         )
         Spacer(modifier = Modifier.width(12.dp))
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleSmall,
-            modifier = Modifier.weight(1f)
-        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            if (!subtitle.isNullOrBlank()) {
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
         Icon(
             imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
             contentDescription = null,

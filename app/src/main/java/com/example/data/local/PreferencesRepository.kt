@@ -36,7 +36,7 @@ data class SnapwispPreferences(
     val serviceEnabled: Boolean = false,
     val delayPopup4Sec: Boolean = false,
     val autoDismissBehavior: AutoDismissBehavior = AutoDismissBehavior.KEEP,
-    val themeMode: ThemeMode = ThemeMode.DARK,
+    val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val language: AppLanguage = AppLanguage.ENGLISH,
     val onboardingCompleted: Boolean = false
 )
@@ -69,7 +69,7 @@ class PreferencesRepository @Inject constructor(
                 ?: AutoDismissBehavior.KEEP,
             themeMode = prefs[Keys.THEME_MODE]
                 ?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() }
-                ?: ThemeMode.DARK,
+                ?: ThemeMode.SYSTEM,
             language = prefs[Keys.APP_LANGUAGE]
                 ?.let { AppLanguage.fromTag(it) }
                 ?: AppLanguage.ENGLISH,

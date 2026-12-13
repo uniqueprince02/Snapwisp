@@ -97,9 +97,11 @@
     <!-- Settings -->
     <string name="settings_title">सेटिंग्स</string>
     <string name="settings_permissions">अनुमति स्थिति और एक्सेस</string>
-    <string name="settings_walkthrough">परिचय देखें</string>
     <string name="settings_language">भाषा</string>
     <string name="settings_theme">थीम</string>
+    <string name="theme_follow_device">डिवाइस प्राथमिकता का पालन करें</string>
+    <string name="theme_follow_device_desc">डार्क और लाइट मोड के बीच स्वतः बदलें</string>
+    <string name="theme_dark_toggle">डार्क मोड</string>
     <string name="theme_dark">डार्क लिक्विड ग्लास</string>
     <string name="theme_light">लाइट फ्रॉस्टेड ग्लास</string>
     <string name="theme_system">सिस्टम अनुसार</string>

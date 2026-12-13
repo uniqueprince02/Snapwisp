@@ -97,9 +97,11 @@
     <!-- Settings -->
     <string name="settings_title">ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
     <string name="settings_permissions">ಅನುಮತಿ ಸ್ಥಿತಿ ಮತ್ತು ಪ್ರವೇಶ</string>
-    <string name="settings_walkthrough">ಮಾರ್ಗದರ್ಶಿ ನೋಡಿ</string>
     <string name="settings_language">ಭಾಷೆ</string>
     <string name="settings_theme">ವಿನ್ಯಾಸ</string>
+    <string name="theme_follow_device">ಸಾಧನದ ಆದ್ಯತೆ ಅನುಸರಿಸಿ</string>
+    <string name="theme_follow_device_desc">ಡಾರ್ಕ್ ಮತ್ತು ಲೈಟ್ ಮೋಡ್ ನಡುವೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಬದಲಾಯಿಸಿ</string>
+    <string name="theme_dark_toggle">ಡಾರ್ಕ್ ಮೋಡ್</string>
     <string name="theme_dark">ಡಾರ್ಕ್ ಲಿಕ್ವಿಡ್ ಗ್ಲಾಸ್</string>
     <string name="theme_light">ಲೈಟ್ ಫ್ರಾಸ್ಟೆಡ್ ಗ್ಲಾಸ್</string>
     <string name="theme_system">ಸಿಸ್ಟಮ್ ಅನುಸರಿಸಿ</string>
