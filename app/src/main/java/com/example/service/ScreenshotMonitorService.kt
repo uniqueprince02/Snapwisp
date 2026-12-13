@@ -119,7 +119,7 @@ class ScreenshotMonitorService : Service() {
         )
 
         return NotificationCompat.Builder(this, SnapwispApp.CHANNEL_MONITOR)
-            .setSmallIcon(R.drawable.ic_wisp_logo)
+            .setSmallIcon(R.drawable.ic_notif_snapwisp)
             .setContentTitle(getString(R.string.notif_monitor_title))
             .setContentText(getString(R.string.notif_monitor_text))
             .setOngoing(true)

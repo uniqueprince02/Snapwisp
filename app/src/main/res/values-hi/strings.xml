@@ -116,7 +116,7 @@
     <string name="settings_privacy">गोपनीयता और ऑफ़लाइन गारंटी</string>
     <string name="settings_contact">डेवलपर से संपर्क करें</string>
     <string name="privacy_body">Snapwisp 100% ऑफ़लाइन चलता है। इसमें इंटरनेट अनुमति नहीं है, कोई एनालिटिक्स नहीं है, और सारा ML Kit OCR प्रोसेसिंग केवल आपके डिवाइस पर होता है।</string>
-    <string name="about_body">Snapwisp v1.0.0 अस्थायी टाइमर और लिक्विड ग्लास डिज़ाइन के साथ आपकी गैलरी को साफ़ रखता है।</string>
+    <string name="about_body">Snapwisp v1.1.2 अस्थायी टाइमर और लिक्विड ग्लास डिज़ाइन के साथ आपकी गैलरी को साफ़ रखता है।</string>
     <string name="pro_title">Snapwisp Pro</string>
     <string name="pro_subtitle">असीमित कस्टम समय और अतिरिक्त चिप्स — अभी सब कुछ मुफ़्त है।</string>
     <string name="pro_cta">सभी सुविधाएँ मुफ़्त में सक्रिय</string>

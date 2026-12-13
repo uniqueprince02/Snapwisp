@@ -82,7 +82,11 @@ fun DurationPickerDialog(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .liquidGlassSurface(shape = RoundedCornerShape(30.dp))
+                .liquidGlassSurface(
+                    shape = RoundedCornerShape(30.dp),
+                    borderWidth = 1.2.dp,
+                    elevatedModal = true
+                )
                 .padding(22.dp)
         ) {
             Text(

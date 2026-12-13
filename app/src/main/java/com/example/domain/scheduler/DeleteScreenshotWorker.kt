@@ -92,7 +92,7 @@ class DeleteScreenshotWorker @AssistedInject constructor(
         )
 
         val notification = NotificationCompat.Builder(appContext, SnapwispApp.CHANNEL_CLEANUP)
-            .setSmallIcon(R.drawable.ic_wisp_logo)
+            .setSmallIcon(R.drawable.ic_notif_snapwisp)
             .setContentTitle(appContext.getString(R.string.notif_confirm_delete_title))
             .setContentText(appContext.getString(R.string.notif_confirm_delete_text, displayName))
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)

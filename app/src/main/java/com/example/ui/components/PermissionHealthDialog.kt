@@ -57,7 +57,11 @@ fun PermissionHealthDialog(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .liquidGlassSurface(shape = RoundedCornerShape(30.dp))
+                .liquidGlassSurface(
+                    shape = RoundedCornerShape(30.dp),
+                    borderWidth = 1.2.dp,
+                    elevatedModal = true
+                )
                 .verticalScroll(rememberScrollState())
                 .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)

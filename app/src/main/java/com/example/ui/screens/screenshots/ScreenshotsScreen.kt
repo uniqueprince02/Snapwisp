@@ -579,7 +579,7 @@ private fun FullScreenScreenshotViewer(
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()
                     .padding(14.dp)
-                    .liquidGlassSurface(shape = RoundedCornerShape(26.dp))
+                    .liquidGlassSurface(shape = RoundedCornerShape(26.dp), elevatedModal = true)
                     .padding(14.dp)
             ) {
                 if (current.ocrText.isNotBlank()) {

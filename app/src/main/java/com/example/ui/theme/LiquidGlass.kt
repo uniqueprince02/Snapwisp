@@ -126,19 +126,22 @@ fun LiquidGlassBackground(
 fun Modifier.liquidGlassSurface(
     shape: Shape = RoundedCornerShape(26.dp),
     borderWidth: Dp = 1.dp,
-    highlightAccent: Boolean = false
+    highlightAccent: Boolean = false,
+    elevatedModal: Boolean = false
 ): Modifier {
     val glass = LocalSnapwispGlass.current
-    val fillBrush = if (highlightAccent) {
-        Brush.linearGradient(
+    val fillBrush = when {
+        elevatedModal -> Brush.linearGradient(
+            colors = listOf(glass.modalFillStart, glass.modalFillEnd)
+        )
+        highlightAccent -> Brush.linearGradient(
             colors = listOf(
                 glass.highlightChipStart.copy(alpha = 0.35f),
                 glass.cardFillStart,
                 glass.highlightChipEnd.copy(alpha = 0.22f)
             )
         )
-    } else {
-        Brush.linearGradient(
+        else -> Brush.linearGradient(
             colors = listOf(glass.cardFillStart, glass.cardFillEnd)
         )
     }

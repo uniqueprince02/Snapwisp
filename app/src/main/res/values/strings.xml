@@ -116,7 +116,7 @@
     <string name="settings_privacy">Privacy &amp; Offline Guarantee</string>
     <string name="settings_contact">Contact Developer</string>
     <string name="privacy_body">Snapwisp runs 100% offline. It declares NO internet permission, sends NO analytics or crash telemetry, and processes all screenshot indexing and ML Kit OCR text recognition exclusively on your device.</string>
-    <string name="about_body">Snapwisp v1.0.0 keeps your photo gallery clutter-free with ephemeral screenshot timers and liquid glass clarity.</string>
+    <string name="about_body">Snapwisp v1.1.2 keeps your photo gallery clutter-free with ephemeral screenshot timers and liquid glass clarity.</string>
     <string name="pro_title">Snapwisp Pro</string>
     <string name="pro_subtitle">Unlimited custom durations, unlimited quick chips, and smart auto-rules — everything is unlocked free for now.</string>
     <string name="pro_cta">All Features Unlocked Free</string>

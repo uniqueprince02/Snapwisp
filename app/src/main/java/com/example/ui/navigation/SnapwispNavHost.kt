@@ -325,18 +325,18 @@ fun SnapwispRoot(
                 }
             }
         }
-    }
 
-    if (showPermissionDialog) {
-        PermissionHealthDialog(
-            health = health,
-            onRequestMedia = onRequestMedia,
-            onRequestManageMedia = onRequestManageMedia,
-            onRequestOverlay = onRequestOverlay,
-            onRequestNotifications = onRequestNotifications,
-            onRequestBattery = onRequestBattery,
-            onRequestExactAlarm = onRequestExactAlarm,
-            onDismiss = { showPermissionDialog = false }
-        )
+        if (showPermissionDialog) {
+            PermissionHealthDialog(
+                health = health,
+                onRequestMedia = onRequestMedia,
+                onRequestManageMedia = onRequestManageMedia,
+                onRequestOverlay = onRequestOverlay,
+                onRequestNotifications = onRequestNotifications,
+                onRequestBattery = onRequestBattery,
+                onRequestExactAlarm = onRequestExactAlarm,
+                onDismiss = { showPermissionDialog = false }
+            )
+        }
     }
 }

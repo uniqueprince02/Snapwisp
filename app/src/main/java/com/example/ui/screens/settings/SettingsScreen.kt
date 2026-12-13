@@ -2,6 +2,7 @@ package com.example.ui.screens.settings
 
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -50,12 +51,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.BuildConfig
 import com.example.R
 import com.example.data.local.AppLanguage
 import com.example.data.local.AutoDismissBehavior
@@ -405,7 +409,7 @@ fun SettingsScreen(
                         onClick = {
                             val mailIntent = Intent(Intent.ACTION_SENDTO).apply {
                                 data = Uri.parse("mailto:uniqueprince0002@gmail.com")
-                                putExtra(Intent.EXTRA_SUBJECT, "Snapwisp Feedback (v1.0.0)")
+                                putExtra(Intent.EXTRA_SUBJECT, "Snapwisp Feedback (v${BuildConfig.VERSION_NAME})")
                             }
                             runCatching { context.startActivity(mailIntent) }
                         },
@@ -434,6 +438,15 @@ fun SettingsScreen(
     if (showAboutDialog) {
         AlertDialog(
             onDismissRequest = { showAboutDialog = false },
+            icon = {
+                Image(
+                    painter = painterResource(id = R.drawable.ic_wisp_logo),
+                    contentDescription = stringResource(R.string.app_name),
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(RoundedCornerShape(13.dp))
+                )
+            },
             title = { Text(stringResource(R.string.settings_about)) },
             text = { Text(stringResource(R.string.about_body)) },
             confirmButton = {

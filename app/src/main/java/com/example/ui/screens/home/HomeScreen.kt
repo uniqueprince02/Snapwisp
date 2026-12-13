@@ -112,18 +112,13 @@ fun HomeScreen(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Box(
+                    Image(
+                        painter = painterResource(id = R.drawable.ic_wisp_logo),
+                        contentDescription = stringResource(R.string.app_name),
                         modifier = Modifier
                             .size(44.dp)
-                            .liquidGlassSurface(shape = CircleShape, highlightAccent = true),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Image(
-                            painter = painterResource(id = R.drawable.ic_wisp_logo),
-                            contentDescription = stringResource(R.string.app_name),
-                            modifier = Modifier.size(24.dp)
-                        )
-                    }
+                            .clip(RoundedCornerShape(12.dp))
+                    )
                     Spacer(modifier = Modifier.width(12.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
