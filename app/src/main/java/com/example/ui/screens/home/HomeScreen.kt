@@ -25,11 +25,14 @@ import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.AutoDelete
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.HealthAndSafety
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.WarningAmber
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -81,6 +84,7 @@ fun HomeScreen(
     onUpdateChip2: (Long) -> Unit,
     onOpenScheduled: () -> Unit,
     onOpenPermissions: () -> Unit,
+    onRequestManageMedia: () -> Unit,
     onOpenSettings: () -> Unit,
     bottomContentPadding: androidx.compose.ui.unit.Dp
 ) {
@@ -147,6 +151,70 @@ fun HomeScreen(
                             contentDescription = stringResource(R.string.nav_settings),
                             tint = MaterialTheme.colorScheme.onSurface
                         )
+                    }
+                }
+            }
+
+            // Banner: Enable silent cleanup (when MANAGE_MEDIA is missing on Android 12+)
+            if (health.canRequestManageMedia && !health.manageMediaGranted) {
+                item {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("banner_enable_silent_cleanup")
+                            .liquidGlassSurface(
+                                shape = RoundedCornerShape(26.dp),
+                                highlightAccent = true
+                            )
+                            .clickable {
+                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                onRequestManageMedia()
+                            }
+                            .padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(44.dp)
+                                .clip(CircleShape)
+                                .background(glass.statusWarn.copy(alpha = 0.18f)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.DeleteSweep,
+                                contentDescription = null,
+                                tint = glass.statusWarn
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.banner_silent_cleanup_title),
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = stringResource(R.string.banner_silent_cleanup_desc),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Button(
+                            onClick = {
+                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                onRequestManageMedia()
+                            },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = glass.highlightChipStart,
+                                contentColor = Color.White
+                            ),
+                            modifier = Modifier
+                                .minimumInteractiveComponentSize()
+                                .testTag("banner_enable_silent_cleanup_button")
+                        ) {
+                            Text(stringResource(R.string.banner_silent_cleanup_cta))
+                        }
                     }
                 }
             }
@@ -423,19 +491,38 @@ fun HomeScreen(
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = if (health.allCoreGranted) {
+                            text = if (health.allCoreGranted && health.manageMediaGranted) {
                                 stringResource(R.string.health_all_ready)
+                            } else if (health.allCoreGranted) {
+                                stringResource(R.string.silent_delete_status_off)
                             } else {
                                 stringResource(R.string.health_issues_count, health.coreIssueCount)
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
+                        Text(
+                            text = if (health.manageMediaGranted) {
+                                stringResource(R.string.silent_delete_status_on)
+                            } else {
+                                stringResource(R.string.silent_delete_status_off)
+                            },
+                            style = MaterialTheme.typography.labelMedium,
+                            color = if (health.manageMediaGranted) glass.statusGood else glass.statusWarn
+                        )
                     }
                     Icon(
-                        imageVector = if (health.allCoreGranted) Icons.Rounded.CheckCircle else Icons.Rounded.WarningAmber,
+                        imageVector = if (health.allCoreGranted && health.manageMediaGranted) {
+                            Icons.Rounded.CheckCircle
+                        } else {
+                            Icons.Rounded.WarningAmber
+                        },
                         contentDescription = null,
-                        tint = if (health.allCoreGranted) glass.statusGood else glass.statusWarn
+                        tint = if (health.allCoreGranted && health.manageMediaGranted) {
+                            glass.statusGood
+                        } else {
+                            glass.statusWarn
+                        }
                     )
                 }
             }

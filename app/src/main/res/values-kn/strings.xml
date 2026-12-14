@@ -32,14 +32,24 @@
     <string name="health_issues_count">%1$d ಅಂಶಗಳಿಗೆ ಗಮನ ಬೇಕು</string>
     <string name="health_fix">ಸರಿಪಡಿಸಿ</string>
     <string name="health_ok">ಸಿದ್ಧ</string>
+    <string name="banner_silent_cleanup_title">ನೇರ ಸ್ವಚ್ಛತೆ ಸಕ್ರಿಯಗೊಳಿಸಿ</string>
+    <string name="banner_silent_cleanup_desc">ದೃಢೀಕರಣ ಕೇಳದೆ ಸಮಯ ಮೀರಿದ ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳನ್ನು ಸ್ವಯಂ ಅಳಿಸಲು ಮೀಡಿಯಾ ನಿರ್ವಹಣೆ ಅನುಮತಿ ನೀಡಿ.</string>
+    <string name="banner_silent_cleanup_cta">ಸಕ್ರಿಯಗೊಳಿಸಿ</string>
+    <string name="silent_delete_status_on">Silent delete: ON</string>
+    <string name="silent_delete_status_off">Silent delete: OFF</string>
+    <string name="silent_delete_on_desc">ದೃಢೀಕರಣ ಪ್ರಾಂಪ್ಟ್ ಇಲ್ಲದೆ ಸಮಯ ಮೀರಿದ ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಅಳಿಸಲ್ಪಡುತ್ತವೆ.</string>
+    <string name="silent_delete_off_desc">ಮೀಡಿಯಾ ನಿರ್ವಹಣೆ ಅನುಮತಿ ನೀಡುವವರೆಗೆ ಸಿಸ್ಟಮ್ ದೃಢೀಕರಣ ಅಗತ್ಯವಿದೆ.</string>
+    <string name="silent_delete_legacy_desc">Android 10–11 ನಲ್ಲಿ ಸಮಯ ಮೀರಿದ ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳಿಗೆ ಒಂದೇ ಬ್ಯಾಚ್ ದೃಢೀಕರಣ ಕೇಳಲಾಗುತ್ತದೆ.</string>
 
     <!-- Permissions -->
     <string name="perm_media_title">ಮೀಡಿಯಾ ಮತ್ತು ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳು</string>
     <string name="perm_media_desc">ನಿಮ್ಮ ಗ್ಯಾಲರಿಯಿಂದ ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳನ್ನು ಗುರುತಿಸಿ ತೋರಿಸಿ.</string>
-    <string name="perm_manage_media_title">ನೇರ ಅಳಿಸುವಿಕೆ (Android 11+)</string>
+    <string name="perm_manage_media_title">ನೇರ ಸ್ವಚ್ಛತೆ ಸಕ್ರಿಯಗೊಳಿಸಿ</string>
     <string name="perm_manage_media_desc">ಸಿಸ್ಟಮ್ ಪ್ರಾಂಪ್ಟ್ ಇಲ್ಲದೆ ಸಮಯ ಮೀರಿದ ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳನ್ನು ಅಳಿಸಿ.</string>
     <string name="perm_overlay_title">ಇತರ ಆ್ಯಪ್‌ಗಳ ಮೇಲೆ ತೋರಿಸಿ</string>
     <string name="perm_overlay_desc">ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತೆಗೆದ ತಕ್ಷಣ ಟೈಮರ್ ಪಾಪ್‌ಅಪ್ ತೋರಿಸಿ.</string>
+    <string name="perm_overlay_restricted_desc">Android 14+ ನಲ್ಲಿ ಸ್ವಿಚ್ ಲಾಕ್ ಆಗಿದ್ದರೆ: App Info ತೆರೆಯಿರಿ, ಮೇಲಿನ ಬಲಭಾಗದ ⋮ ಒತ್ತಿ Allow restricted settings ಆಯ್ಕೆಮಾಡಿ, ನಂತರ Display over other apps ಸಕ್ರಿಯಗೊಳಿಸಿ.</string>
+    <string name="perm_app_info">App Info ತೆರೆಯಿರಿ</string>
     <string name="perm_notifications_title">ಅಧಿಸೂಚನೆಗಳು</string>
     <string name="perm_notifications_desc">ಹಿನ್ನೆಲೆ ಸೇವೆಯನ್ನು ವಿಶ್ವಾಸಾರ್ಹವಾಗಿ ಚಾಲನೆಯಲ್ಲಿಡಿ.</string>
     <string name="perm_battery_title">ಬ್ಯಾಟರಿ ಆಪ್ಟಿಮೈಸೇಶನ್ ವಿನಾಯಿತಿ</string>
@@ -150,4 +160,8 @@
     <string name="notif_stop">ವಿರಾಮ</string>
     <string name="notif_confirm_delete_title">ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಅಳಿಸುವಿಕೆಯನ್ನು ದೃಢೀಕರಿಸಿ</string>
     <string name="notif_confirm_delete_text">%1$s ಅಳಿಸಲು ಅನುಮೋದಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <plurals name="notif_confirm_delete_batch">
+        <item quantity="one">%1$d ಸಮಯ ಮೀರಿದ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಅಳಿಸಲು ಅನುಮೋದಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</item>
+        <item quantity="other">%1$d ಸಮಯ ಮೀರಿದ ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳನ್ನು ಅಳಿಸಲು ಅನುಮೋದಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</item>
+    </plurals>
 </resources>

@@ -32,14 +32,24 @@
     <string name="health_issues_count">%1$d items need attention</string>
     <string name="health_fix">Fix</string>
     <string name="health_ok">Ready</string>
+    <string name="banner_silent_cleanup_title">Enable silent cleanup</string>
+    <string name="banner_silent_cleanup_desc">Allow media management so expired screenshots delete automatically without confirmation prompts.</string>
+    <string name="banner_silent_cleanup_cta">Enable</string>
+    <string name="silent_delete_status_on">Silent delete: ON</string>
+    <string name="silent_delete_status_off">Silent delete: OFF</string>
+    <string name="silent_delete_on_desc">Expired screenshots delete automatically without confirmation prompts.</string>
+    <string name="silent_delete_off_desc">System prompts are required until silent media management is enabled.</string>
+    <string name="silent_delete_legacy_desc">Android 10–11 uses a single batch confirmation prompt for expired screenshots.</string>
 
     <!-- Permissions -->
     <string name="perm_media_title">Media &amp; Screenshots</string>
     <string name="perm_media_desc">Detect and display screenshots from your gallery.</string>
-    <string name="perm_manage_media_title">Silent Deletion (Android 11+)</string>
+    <string name="perm_manage_media_title">Enable silent cleanup</string>
     <string name="perm_manage_media_desc">Delete expired screenshots automatically without system prompts.</string>
     <string name="perm_overlay_title">Display Over Other Apps</string>
     <string name="perm_overlay_desc">Show the quick timer popup right after you take a screenshot.</string>
+    <string name="perm_overlay_restricted_desc">On Android 14+, if the switch is locked: open App Info, tap ⋮ (top right), choose Allow restricted settings, then enable Display over other apps.</string>
+    <string name="perm_app_info">Open App Info</string>
     <string name="perm_notifications_title">Notifications</string>
     <string name="perm_notifications_desc">Keep the low-priority watcher running reliably.</string>
     <string name="perm_battery_title">Battery Optimization Exemption</string>
@@ -150,4 +160,8 @@
     <string name="notif_stop">Pause</string>
     <string name="notif_confirm_delete_title">Confirm screenshot cleanup</string>
     <string name="notif_confirm_delete_text">Tap to approve deleting expired screenshot %1$s</string>
+    <plurals name="notif_confirm_delete_batch">
+        <item quantity="one">Tap to approve deleting %1$d expired screenshot</item>
+        <item quantity="other">Tap to approve deleting %1$d expired screenshots</item>
+    </plurals>
 </resources>

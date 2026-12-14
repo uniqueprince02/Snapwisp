@@ -22,6 +22,14 @@ interface ScreenshotDao {
     @Query("SELECT * FROM screenshots WHERE status = 'SCHEDULED' AND deleteAt IS NOT NULL")
     suspend fun getScheduledScreenshotsSync(): List<ScreenshotEntity>
 
+    @Query(
+        "SELECT * FROM screenshots WHERE (status = 'SCHEDULED' AND deleteAt IS NOT NULL AND deleteAt <= :nowMs) OR status = 'PENDING_SYSTEM_DELETE' ORDER BY deleteAt ASC"
+    )
+    suspend fun getDueForDeletionSync(nowMs: Long): List<ScreenshotEntity>
+
+    @Query("SELECT * FROM screenshots WHERE status = 'PENDING_SYSTEM_DELETE' ORDER BY deleteAt ASC")
+    suspend fun getPendingSystemDeleteSync(): List<ScreenshotEntity>
+
     @Query("SELECT * FROM screenshots WHERE mediaStoreId = :mediaStoreId LIMIT 1")
     suspend fun getByMediaStoreId(mediaStoreId: Long): ScreenshotEntity?
 
@@ -60,10 +68,16 @@ interface ScreenshotDao {
 
     @Transaction
     suspend fun recordDeletionStats(freedBytes: Long) {
+        recordDeletionStats(deletedCount = 1, freedBytes = freedBytes)
+    }
+
+    @Transaction
+    suspend fun recordDeletionStats(deletedCount: Int, freedBytes: Long) {
+        if (deletedCount <= 0) return
         val current = getStatsSync() ?: StatsEntity()
         saveStats(
             current.copy(
-                totalDeletedCount = current.totalDeletedCount + 1,
+                totalDeletedCount = current.totalDeletedCount + deletedCount,
                 totalFreedBytes = current.totalFreedBytes + freedBytes.coerceAtLeast(0L)
             )
         )

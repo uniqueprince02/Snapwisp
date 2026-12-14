@@ -32,14 +32,24 @@
     <string name="health_issues_count">%1$d आइटम पर ध्यान दें</string>
     <string name="health_fix">ठीक करें</string>
     <string name="health_ok">तैयार</string>
+    <string name="banner_silent_cleanup_title">साइलेंट क्लीनअप सक्षम करें</string>
+    <string name="banner_silent_cleanup_desc">मीडिया प्रबंधन अनुमति दें ताकि समय समाप्त स्क्रीनशॉट बिना पुष्टि पूछे अपने आप हट जाएँ।</string>
+    <string name="banner_silent_cleanup_cta">सक्षम करें</string>
+    <string name="silent_delete_status_on">Silent delete: ON</string>
+    <string name="silent_delete_status_off">Silent delete: OFF</string>
+    <string name="silent_delete_on_desc">समय समाप्त स्क्रीनशॉट बिना पुष्टि प्रॉम्प्ट के अपने आप हट जाते हैं।</string>
+    <string name="silent_delete_off_desc">साइलेंट मीडिया प्रबंधन सक्षम न होने तक सिस्टम पुष्टि आवश्यक है।</string>
+    <string name="silent_delete_legacy_desc">Android 10–11 पर सभी समाप्त स्क्रीनशॉट के लिए एक बैच पुष्टि दिखती है।</string>
 
     <!-- Permissions -->
     <string name="perm_media_title">मीडिया और स्क्रीनशॉट</string>
     <string name="perm_media_desc">आपकी गैलरी से स्क्रीनशॉट पहचानें और दिखाएँ।</string>
-    <string name="perm_manage_media_title">साइलेंट डिलीट (Android 11+)</string>
+    <string name="perm_manage_media_title">साइलेंट क्लीनअप सक्षम करें</string>
     <string name="perm_manage_media_desc">बिना सिस्टम प्रॉम्प्ट के समय समाप्त स्क्रीनशॉट अपने आप हटाएँ।</string>
     <string name="perm_overlay_title">अन्य ऐप्स के ऊपर दिखाएँ</string>
     <string name="perm_overlay_desc">स्क्रीनशॉट लेने के तुरंत बाद टाइमर पॉपअप दिखाएँ।</string>
+    <string name="perm_overlay_restricted_desc">Android 14+ पर यदि स्विच लॉक है: App Info खोलें, ऊपर दाईं ओर ⋮ पर टैप करें, Allow restricted settings चुनें, फिर Display over other apps चालू करें।</string>
+    <string name="perm_app_info">App Info खोलें</string>
     <string name="perm_notifications_title">सूचनाएँ</string>
     <string name="perm_notifications_desc">निगरानी सेवा को विश्वसनीय रूप से चालू रखें।</string>
     <string name="perm_battery_title">बैटरी ऑप्टिमाइज़ेशन छूट</string>
@@ -150,4 +160,8 @@
     <string name="notif_stop">रोकें</string>
     <string name="notif_confirm_delete_title">स्क्रीनशॉट हटाने की पुष्टि करें</string>
     <string name="notif_confirm_delete_text">%1$s हटाने की अनुमति देने के लिए टैप करें</string>
+    <plurals name="notif_confirm_delete_batch">
+        <item quantity="one">%1$d समय समाप्त स्क्रीनशॉट हटाने की अनुमति देने के लिए टैप करें</item>
+        <item quantity="other">%1$d समय समाप्त स्क्रीनशॉट हटाने की अनुमति देने के लिए टैप करें</item>
+    </plurals>
 </resources>

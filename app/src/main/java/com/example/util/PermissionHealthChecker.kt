@@ -2,6 +2,7 @@ package com.example.util
 
 import android.Manifest
 import android.app.AlarmManager
+import android.app.AppOpsManager
 import android.app.LocaleManager
 import android.content.Context
 import android.content.Intent
@@ -11,6 +12,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.LocaleList
 import android.os.PowerManager
+import android.os.Process
 import android.provider.MediaStore
 import android.provider.Settings
 import androidx.core.content.ContextCompat
@@ -28,6 +30,9 @@ data class PermissionHealthState(
     val batteryExempted: Boolean,
     val exactAlarmGranted: Boolean
 ) {
+    val canRequestManageMedia: Boolean
+        get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+
     val coreIssueCount: Int
         get() = listOf(
             mediaAccessGranted,
@@ -54,13 +59,16 @@ class PermissionHealthChecker @Inject constructor(
                 PackageManager.PERMISSION_GRANTED
         }
 
-        val manageMediaGranted = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            MediaStore.canManageMedia(context)
-        } else {
-            true
+        val manageMediaGranted = when {
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> MediaStore.canManageMedia(context)
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q -> false
+            else -> ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.WRITE_EXTERNAL_STORAGE
+            ) == PackageManager.PERMISSION_GRANTED
         }
 
-        val overlayGranted = Settings.canDrawOverlays(context)
+        val overlayGranted = Settings.canDrawOverlays(context) || hasOverlayAppOp()
 
         val notificationsGranted = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
@@ -95,10 +103,31 @@ class PermissionHealthChecker @Inject constructor(
             Manifest.permission.READ_EXTERNAL_STORAGE
         }
 
+    private fun hasOverlayAppOp(): Boolean {
+        val appOps = context.getSystemService(Context.APP_OPS_SERVICE) as? AppOpsManager ?: return false
+        val mode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            appOps.unsafeCheckOpNoThrow(
+                AppOpsManager.OPSTR_SYSTEM_ALERT_WINDOW,
+                Process.myUid(),
+                context.packageName
+            )
+        } else {
+            @Suppress("DEPRECATION")
+            appOps.checkOpNoThrow(
+                AppOpsManager.OPSTR_SYSTEM_ALERT_WINDOW,
+                Process.myUid(),
+                context.packageName
+            )
+        }
+        return mode == AppOpsManager.MODE_ALLOWED
+    }
+
     fun overlaySettingsIntent(): Intent = Intent(
         Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
         Uri.parse("package:${context.packageName}")
     )
+
+    fun overlayListSettingsIntent(): Intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION)
 
     fun manageMediaSettingsIntent(): Intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         Intent(

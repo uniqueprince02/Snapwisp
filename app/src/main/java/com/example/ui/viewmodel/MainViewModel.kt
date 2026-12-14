@@ -24,6 +24,7 @@ import com.example.util.PermissionHealthChecker
 import com.example.util.PermissionHealthState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -132,10 +133,23 @@ class MainViewModel @Inject constructor(
     }
 
     fun refreshPermissionsAndMedia() {
-        _permissionHealth.value = permissionChecker.check()
-        if (_permissionHealth.value.mediaAccessGranted) {
-            viewModelScope.launch {
+        val currentHealth = permissionChecker.check()
+        _permissionHealth.value = currentHealth
+        viewModelScope.launch {
+            if (currentHealth.mediaAccessGranted) {
                 mediaStoreScanner.syncAllScreenshots()
+            }
+            if (currentHealth.manageMediaGranted) {
+                val pending = screenshotDao.getPendingSystemDeleteSync()
+                if (pending.isNotEmpty()) {
+                    deletionScheduler.enqueueImmediateWorker(pending.first().mediaStoreId)
+                }
+            }
+            // Android 14+ AppOpsManager updates can lag slightly when returning from Settings
+            delay(450L)
+            val refreshed = permissionChecker.check()
+            if (refreshed != _permissionHealth.value) {
+                _permissionHealth.value = refreshed
             }
         }
     }
@@ -262,11 +276,13 @@ class MainViewModel @Inject constructor(
         if (!approved || items.isEmpty()) return
 
         viewModelScope.launch {
+            var totalFreed = 0L
             items.forEach { entity ->
                 deletionScheduler.cancelTimer(entity.mediaStoreId)
                 screenshotDao.markDeleted(entity.mediaStoreId)
-                screenshotDao.recordDeletionStats(entity.sizeBytes)
+                totalFreed += entity.sizeBytes
             }
+            screenshotDao.recordDeletionStats(deletedCount = items.size, freedBytes = totalFreed)
         }
     }
 

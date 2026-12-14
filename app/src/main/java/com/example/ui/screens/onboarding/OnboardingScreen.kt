@@ -91,6 +91,7 @@ fun OnboardingScreen(
     onRequestBattery: () -> Unit,
     onRequestExactAlarm: () -> Unit,
     onRequestManageMedia: () -> Unit,
+    onOpenAppInfo: () -> Unit,
     onComplete: () -> Unit
 ) {
     val glass = LocalSnapwispGlass.current
@@ -332,6 +333,23 @@ fun OnboardingScreen(
                                 textAlign = TextAlign.Center
                             )
 
+                            if (current.key == "overlay" && !current.isGranted && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                                Spacer(modifier = Modifier.height(14.dp))
+                                Text(
+                                    text = stringResource(R.string.perm_overlay_restricted_desc),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    textAlign = TextAlign.Center
+                                )
+                                Spacer(modifier = Modifier.height(6.dp))
+                                TextButton(
+                                    onClick = onOpenAppInfo,
+                                    modifier = Modifier.minimumInteractiveComponentSize()
+                                ) {
+                                    Text(stringResource(R.string.perm_app_info))
+                                }
+                            }
+
                             if (current.isGranted) {
                                 Spacer(modifier = Modifier.height(18.dp))
                                 Row(
@@ -397,6 +415,8 @@ fun OnboardingScreen(
                                 .testTag("perm_step_primary")
                         ) {
                             val label = when {
+                                !step.isGranted && step.key == "manage_media" ->
+                                    stringResource(R.string.banner_silent_cleanup_title)
                                 !step.isGranted -> stringResource(R.string.perm_grant)
                                 permIndex < permissionSteps.lastIndex -> stringResource(R.string.perm_continue)
                                 else -> stringResource(R.string.perm_finish)

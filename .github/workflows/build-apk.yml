@@ -74,6 +74,10 @@ jobs:
             exit 1
           fi
 
+          if [ ! -f ./debug.keystore ] && [ -f ./debug.keystore.base64 ]; then
+            base64 -d ./debug.keystore.base64 > ./debug.keystore
+          fi
+
           if [ ! -f ./debug.keystore ]; then
             "$KEYTOOL" -genkeypair -v \
               -keystore ./debug.keystore \
@@ -90,7 +94,7 @@ jobs:
             echo "::error::Temporary debug keystore ./debug.keystore could not be created."
             exit 1
           fi
-          echo "Temporary debug keystore ready."
+          echo "Debug keystore ready."
 
       - name: Build debug APK
         shell: bash

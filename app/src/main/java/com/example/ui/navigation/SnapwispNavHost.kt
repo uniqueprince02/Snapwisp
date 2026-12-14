@@ -132,8 +132,22 @@ fun SnapwispRoot(
             notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
     }
+    val onOpenAppInfo = {
+        runCatching { settingsLauncher.launch(viewModel.permissionChecker.appDetailsIntent()) }
+        Unit
+    }
     val onRequestOverlay = {
-        runCatching { settingsLauncher.launch(viewModel.permissionChecker.overlaySettingsIntent()) }
+        val launchedScoped = runCatching {
+            settingsLauncher.launch(viewModel.permissionChecker.overlaySettingsIntent())
+        }.isSuccess
+        if (!launchedScoped) {
+            val launchedList = runCatching {
+                settingsLauncher.launch(viewModel.permissionChecker.overlayListSettingsIntent())
+            }.isSuccess
+            if (!launchedList) {
+                onOpenAppInfo()
+            }
+        }
         Unit
     }
     val onRequestBattery = {
@@ -145,7 +159,13 @@ fun SnapwispRoot(
         Unit
     }
     val onRequestManageMedia = {
-        runCatching { settingsLauncher.launch(viewModel.permissionChecker.manageMediaSettingsIntent()) }
+        runCatching {
+            settingsLauncher.launch(viewModel.permissionChecker.manageMediaSettingsIntent())
+        }.onFailure {
+            runCatching {
+                settingsLauncher.launch(viewModel.permissionChecker.appDetailsIntent())
+            }
+        }
         Unit
     }
 
@@ -208,6 +228,7 @@ fun SnapwispRoot(
                             onRequestBattery = onRequestBattery,
                             onRequestExactAlarm = onRequestExactAlarm,
                             onRequestManageMedia = onRequestManageMedia,
+                            onOpenAppInfo = onOpenAppInfo,
                             onComplete = {
                                 if (!isWalkthrough) {
                                     viewModel.completeOnboarding()
@@ -233,6 +254,7 @@ fun SnapwispRoot(
                             onUpdateChip2 = viewModel::updateExtraChip2,
                             onOpenScheduled = { navController.navigate(ScheduledRoute) },
                             onOpenPermissions = { showPermissionDialog = true },
+                            onRequestManageMedia = onRequestManageMedia,
                             onOpenSettings = { navController.navigate(SettingsRoute) },
                             bottomContentPadding = bottomBarReserve
                         )
@@ -335,6 +357,7 @@ fun SnapwispRoot(
                 onRequestNotifications = onRequestNotifications,
                 onRequestBattery = onRequestBattery,
                 onRequestExactAlarm = onRequestExactAlarm,
+                onOpenAppInfo = onOpenAppInfo,
                 onDismiss = { showPermissionDialog = false }
             )
         }

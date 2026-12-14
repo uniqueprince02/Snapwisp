@@ -144,6 +144,39 @@ class MediaStoreScreenshotScanner @Inject constructor(
         }
     }
 
+    /**
+     * Performs direct ContentResolver.delete without triggering any confirmation UI.
+     * Used by the background worker whenever canDeleteSilently() (e.g. MediaStore.canManageMedia) is true.
+     */
+    suspend fun deleteSilentlyWithContentResolver(
+        uriString: String,
+        knownSizeBytes: Long
+    ): DeletionResult = withContext(Dispatchers.IO) {
+        val uri = runCatching { Uri.parse(uriString) }.getOrNull()
+            ?: return@withContext DeletionResult.Failed("Invalid URI")
+
+        val existing = queryScreenshotByUri(uri)
+            ?: return@withContext DeletionResult.AlreadyGone
+
+        val actualBytes = if (existing.sizeBytes > 0L) existing.sizeBytes else knownSizeBytes
+
+        try {
+            val rows = contentResolver.delete(existing.uri, null, null)
+            if (rows > 0) {
+                DeletionResult.Deleted(actualBytes)
+            } else {
+                // Re-check if already removed concurrently
+                if (queryScreenshotByUri(existing.uri) == null) {
+                    DeletionResult.AlreadyGone
+                } else {
+                    DeletionResult.Failed("ContentResolver.delete returned 0 rows")
+                }
+            }
+        } catch (e: Exception) {
+            DeletionResult.Failed(e.message ?: "Silent deletion failed")
+        }
+    }
+
     suspend fun deleteScreenshot(uriString: String, knownSizeBytes: Long): DeletionResult =
         withContext(Dispatchers.IO) {
             val uri = runCatching { Uri.parse(uriString) }.getOrNull()
@@ -155,8 +188,8 @@ class MediaStoreScreenshotScanner @Inject constructor(
             val actualBytes = if (existing.sizeBytes > 0L) existing.sizeBytes else knownSizeBytes
 
             try {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && MediaStore.canManageMedia(context)) {
-                    val rows = contentResolver.delete(uri, null, null)
+                if (canDeleteSilently()) {
+                    val rows = contentResolver.delete(existing.uri, null, null)
                     return@withContext if (rows > 0) {
                         DeletionResult.Deleted(actualBytes)
                     } else {
@@ -165,11 +198,11 @@ class MediaStoreScreenshotScanner @Inject constructor(
                 }
 
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                    val pendingIntent = MediaStore.createDeleteRequest(contentResolver, listOf(uri))
+                    val pendingIntent = MediaStore.createDeleteRequest(contentResolver, listOf(existing.uri))
                     return@withContext DeletionResult.RequiresConfirmation(pendingIntent.intentSender)
                 }
 
-                val rows = contentResolver.delete(uri, null, null)
+                val rows = contentResolver.delete(existing.uri, null, null)
                 if (rows > 0) {
                     DeletionResult.Deleted(actualBytes)
                 } else {
@@ -183,7 +216,7 @@ class MediaStoreScreenshotScanner @Inject constructor(
                         securityException.userAction.actionIntent.intentSender
                     )
                 } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                    val pendingIntent = MediaStore.createDeleteRequest(contentResolver, listOf(uri))
+                    val pendingIntent = MediaStore.createDeleteRequest(contentResolver, listOf(existing.uri))
                     DeletionResult.RequiresConfirmation(pendingIntent.intentSender)
                 } else {
                     DeletionResult.Failed(securityException.message ?: "Permission denied")

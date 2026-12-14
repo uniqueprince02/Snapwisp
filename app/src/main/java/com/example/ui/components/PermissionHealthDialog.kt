@@ -34,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -51,6 +52,7 @@ fun PermissionHealthDialog(
     onRequestNotifications: () -> Unit,
     onRequestBattery: () -> Unit,
     onRequestExactAlarm: () -> Unit,
+    onOpenAppInfo: () -> Unit,
     onDismiss: () -> Unit
 ) {
     Dialog(onDismissRequest = onDismiss) {
@@ -80,12 +82,19 @@ fun PermissionHealthDialog(
                 onFix = onRequestMedia
             )
 
+            val showRestrictedHint = !health.overlayGranted && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
             PermissionHealthRow(
                 icon = Icons.Rounded.Layers,
                 title = stringResource(R.string.perm_overlay_title),
-                description = stringResource(R.string.perm_overlay_desc),
+                description = if (showRestrictedHint) {
+                    stringResource(R.string.perm_overlay_restricted_desc)
+                } else {
+                    stringResource(R.string.perm_overlay_desc)
+                },
                 granted = health.overlayGranted,
-                onFix = onRequestOverlay
+                onFix = onRequestOverlay,
+                secondaryActionLabel = if (showRestrictedHint) stringResource(R.string.perm_app_info) else null,
+                onSecondaryAction = if (showRestrictedHint) onOpenAppInfo else null
             )
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -114,15 +123,25 @@ fun PermissionHealthDialog(
                     granted = health.exactAlarmGranted,
                     onFix = onRequestExactAlarm
                 )
-
-                PermissionHealthRow(
-                    icon = Icons.Rounded.DeleteSweep,
-                    title = stringResource(R.string.perm_manage_media_title),
-                    description = stringResource(R.string.perm_manage_media_desc),
-                    granted = health.manageMediaGranted,
-                    onFix = onRequestManageMedia
-                )
             }
+
+            PermissionHealthRow(
+                icon = Icons.Rounded.DeleteSweep,
+                title = if (health.manageMediaGranted) {
+                    stringResource(R.string.silent_delete_status_on)
+                } else {
+                    stringResource(R.string.silent_delete_status_off)
+                },
+                description = when {
+                    health.manageMediaGranted -> stringResource(R.string.silent_delete_on_desc)
+                    health.canRequestManageMedia -> stringResource(R.string.silent_delete_off_desc)
+                    else -> stringResource(R.string.silent_delete_legacy_desc)
+                },
+                granted = health.manageMediaGranted,
+                canFix = !health.manageMediaGranted && health.canRequestManageMedia,
+                onFix = onRequestManageMedia,
+                testTag = "health_row_silent_delete"
+            )
 
             Spacer(modifier = Modifier.height(6.dp))
 
@@ -147,59 +166,89 @@ private fun PermissionHealthRow(
     title: String,
     description: String,
     granted: Boolean,
-    onFix: () -> Unit
+    onFix: () -> Unit,
+    canFix: Boolean = !granted,
+    secondaryActionLabel: String? = null,
+    onSecondaryAction: (() -> Unit)? = null,
+    testTag: String? = null
 ) {
     val glass = LocalSnapwispGlass.current
-    Row(
+    Column(
         modifier = Modifier
             .fillMaxWidth()
+            .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
             .liquidGlassSurface(shape = RoundedCornerShape(20.dp))
             .padding(12.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = if (granted) glass.statusGood else glass.statusWarn,
-            modifier = Modifier.size(24.dp)
-        )
-        Spacer(modifier = Modifier.width(12.dp))
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            Text(
-                text = description,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-        Spacer(modifier = Modifier.width(8.dp))
-        if (granted) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             Icon(
-                imageVector = Icons.Rounded.CheckCircle,
-                contentDescription = stringResource(R.string.health_ok),
-                tint = glass.statusGood,
-                modifier = Modifier.size(22.dp)
+                imageVector = icon,
+                contentDescription = null,
+                tint = if (granted) glass.statusGood else glass.statusWarn,
+                modifier = Modifier.size(24.dp)
             )
-        } else {
-            Button(
-                onClick = onFix,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = glass.highlightChipStart,
-                    contentColor = Color.White
-                ),
-                modifier = Modifier.minimumInteractiveComponentSize()
-            ) {
+            Spacer(modifier = Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    text = description,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            Spacer(modifier = Modifier.width(8.dp))
+            if (granted) {
+                Icon(
+                    imageVector = Icons.Rounded.CheckCircle,
+                    contentDescription = stringResource(R.string.health_ok),
+                    tint = glass.statusGood,
+                    modifier = Modifier.size(22.dp)
+                )
+            } else if (canFix) {
+                Button(
+                    onClick = onFix,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = glass.highlightChipStart,
+                        contentColor = Color.White
+                    ),
+                    modifier = Modifier.minimumInteractiveComponentSize()
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.WarningAmber,
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text(stringResource(R.string.health_fix))
+                }
+            } else {
                 Icon(
                     imageVector = Icons.Rounded.WarningAmber,
-                    contentDescription = null,
-                    modifier = Modifier.size(16.dp)
+                    contentDescription = stringResource(R.string.silent_delete_status_off),
+                    tint = glass.statusWarn,
+                    modifier = Modifier.size(22.dp)
                 )
-                Spacer(modifier = Modifier.width(4.dp))
-                Text(stringResource(R.string.health_fix))
+            }
+        }
+        if (!granted && secondaryActionLabel != null && onSecondaryAction != null) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End
+            ) {
+                TextButton(
+                    onClick = onSecondaryAction,
+                    modifier = Modifier.minimumInteractiveComponentSize()
+                ) {
+                    Text(secondaryActionLabel)
+                }
             }
         }
     }
