@@ -85,6 +85,10 @@
     <string name="action_delete_now">अभी हटाएँ</string>
     <string name="action_keep_forever">हमेशा रखें</string>
     <string name="status_kept">सुरक्षित</string>
+    <string name="due_cleanup_badge">समय समाप्त</string>
+    <string name="due_cleanup_banner_title">%1$d सफाई के लिए तैयार</string>
+    <string name="due_cleanup_banner_desc">अभी हटाने के लिए साफ़ करें पर टैप करें, या ऑटो-डिलीट के लिए साइलेंट क्लीनअप चालू करें।</string>
+    <string name="due_cleanup_banner_action">साफ़ करें</string>
     <string name="viewer_ocr_label">पहचाना गया टेक्स्ट (ऑफ़लाइन)</string>
     <string name="viewer_no_text">अभी कोई टेक्स्ट स्कैन नहीं हुआ</string>
 

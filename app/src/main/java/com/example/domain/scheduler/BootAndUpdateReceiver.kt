@@ -16,6 +16,9 @@ import javax.inject.Inject
 class BootAndUpdateReceiver : BroadcastReceiver() {
 
     @Inject
+    lateinit var dueDeletionProcessor: DueDeletionProcessor
+
+    @Inject
     lateinit var deletionScheduler: DeletionScheduler
 
     @Inject
@@ -33,6 +36,7 @@ class BootAndUpdateReceiver : BroadcastReceiver() {
         val pendingResult = goAsync()
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             try {
+                dueDeletionProcessor.processDueDeletions(postNotificationIfNeeded = true)
                 deletionScheduler.rescheduleAllPending()
                 val prefs = preferencesRepository.getSnapshot()
                 if (prefs.serviceEnabled) {

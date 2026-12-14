@@ -172,6 +172,19 @@ class MediaStoreScreenshotScanner @Inject constructor(
                     DeletionResult.Failed("ContentResolver.delete returned 0 rows")
                 }
             }
+        } catch (securityException: SecurityException) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
+                securityException is RecoverableSecurityException
+            ) {
+                DeletionResult.RequiresConfirmation(
+                    securityException.userAction.actionIntent.intentSender
+                )
+            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                val pendingIntent = MediaStore.createDeleteRequest(contentResolver, listOf(existing.uri))
+                DeletionResult.RequiresConfirmation(pendingIntent.intentSender)
+            } else {
+                DeletionResult.Failed(securityException.message ?: "Permission denied")
+            }
         } catch (e: Exception) {
             DeletionResult.Failed(e.message ?: "Silent deletion failed")
         }

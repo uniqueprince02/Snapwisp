@@ -13,10 +13,12 @@ interface ScreenshotDao {
     @Query("SELECT * FROM screenshots WHERE status != 'DELETED' ORDER BY createdAt DESC")
     fun observeActiveScreenshots(): Flow<List<ScreenshotEntity>>
 
-    @Query("SELECT * FROM screenshots WHERE status = 'SCHEDULED' AND deleteAt IS NOT NULL ORDER BY deleteAt ASC")
+    @Query(
+        "SELECT * FROM screenshots WHERE (status = 'SCHEDULED' AND deleteAt IS NOT NULL) OR status = 'PENDING_SYSTEM_DELETE' ORDER BY deleteAt ASC"
+    )
     fun observeScheduledScreenshots(): Flow<List<ScreenshotEntity>>
 
-    @Query("SELECT COUNT(*) FROM screenshots WHERE status = 'SCHEDULED'")
+    @Query("SELECT COUNT(*) FROM screenshots WHERE status = 'SCHEDULED' OR status = 'PENDING_SYSTEM_DELETE'")
     fun observeScheduledCount(): Flow<Int>
 
     @Query("SELECT * FROM screenshots WHERE status = 'SCHEDULED' AND deleteAt IS NOT NULL")

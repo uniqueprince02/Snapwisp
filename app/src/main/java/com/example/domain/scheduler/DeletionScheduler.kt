@@ -6,9 +6,11 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import androidx.work.Data
+import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.OutOfQuotaPolicy
+import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import com.example.data.local.ScreenshotDao
 import com.example.data.local.ScreenshotEntity
@@ -37,6 +39,7 @@ class DeletionScheduler @Inject constructor(
         )
         screenshotDao.upsert(updated)
         enqueuePlatformTimers(entity.mediaStoreId, deleteAt, nowMs)
+        ensurePeriodicSweepScheduled()
         return deleteAt
     }
 
@@ -47,6 +50,7 @@ class DeletionScheduler @Inject constructor(
     ) {
         screenshotDao.updateSchedule(mediaStoreId, ScreenshotStatus.SCHEDULED, deleteAt)
         enqueuePlatformTimers(mediaStoreId, deleteAt, nowMs)
+        ensurePeriodicSweepScheduled()
     }
 
     suspend fun markKeep(entity: ScreenshotEntity) {
@@ -74,6 +78,19 @@ class DeletionScheduler @Inject constructor(
                 enqueuePlatformTimers(entity.mediaStoreId, targetAt, nowMs)
             }
         }
+        ensurePeriodicSweepScheduled()
+    }
+
+    fun ensurePeriodicSweepScheduled() {
+        val periodicRequest = PeriodicWorkRequestBuilder<DeleteScreenshotWorker>(
+            15L,
+            TimeUnit.MINUTES
+        ).build()
+        workManager.enqueueUniquePeriodicWork(
+            PERIODIC_SWEEP_WORK_NAME,
+            ExistingPeriodicWorkPolicy.KEEP,
+            periodicRequest
+        )
     }
 
     fun enqueueImmediateWorker(mediaStoreId: Long) {
@@ -151,6 +168,7 @@ class DeletionScheduler @Inject constructor(
     companion object {
         const val ACTION_DELETE_ALARM = "com.aistudio.snapwisp.ACTION_DELETE_ALARM"
         const val EXTRA_MEDIA_STORE_ID = "extra_media_store_id"
+        private const val PERIODIC_SWEEP_WORK_NAME = "snapwisp_periodic_due_sweep"
 
         fun uniqueWorkName(mediaStoreId: Long): String = "delete_screenshot_$mediaStoreId"
     }

@@ -85,6 +85,10 @@
     <string name="action_delete_now">ಈಗಲೇ ಅಳಿಸಿ</string>
     <string name="action_keep_forever">ಶಾಶ್ವತವಾಗಿ ಇರಿಸಿ</string>
     <string name="status_kept">ಸುರಕ್ಷಿತ</string>
+    <string name="due_cleanup_badge">ಸಮಯ ಮೀರಿದೆ</string>
+    <string name="due_cleanup_banner_title">%1$d ಸ್ವಚ್ಛತೆಗೆ ಸಿದ್ಧ</string>
+    <string name="due_cleanup_banner_desc">ಈಗಲೇ ಅಳಿಸಲು ಸ್ವಚ್ಛಗೊಳಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ, ಅಥವಾ ಸ್ವಯಂ ಅಳಿಸಲು ನೇರ ಸ್ವಚ್ಛತೆ ಸಕ್ರಿಯಗೊಳಿಸಿ.</string>
+    <string name="due_cleanup_banner_action">ಸ್ವಚ್ಛಗೊಳಿಸಿ</string>
     <string name="viewer_ocr_label">ಗುರುತಿಸಿದ ಪಠ್ಯ (ಆಫ್‌ಲೈನ್)</string>
     <string name="viewer_no_text">ಪಠ್ಯ ಇನ್ನೂ ಸ್ಕ್ಯಾನ್ ಆಗಿಲ್ಲ</string>
 

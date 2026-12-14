@@ -264,8 +264,12 @@ fun SnapwispRoot(
                         ScreenshotsScreen(
                             screenshots = screenshots,
                             mediaGranted = health.mediaAccessGranted,
+                            manageMediaGranted = health.manageMediaGranted,
+                            canRequestManageMedia = health.canRequestManageMedia,
                             defaultDurationMinutes = prefs.defaultDurationMinutes,
                             onRequestMedia = onRequestMedia,
+                            onRequestManageMedia = onRequestManageMedia,
+                            onCleanUpDue = viewModel::cleanUpDueNow,
                             onRefresh = viewModel::refreshPermissionsAndMedia,
                             onSetTimer = viewModel::scheduleScreenshots,
                             onCancelTimer = viewModel::cancelTimers,

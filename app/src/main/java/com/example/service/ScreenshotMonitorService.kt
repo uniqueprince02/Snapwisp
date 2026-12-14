@@ -23,12 +23,14 @@ import com.example.data.local.ScreenshotDao
 import com.example.data.local.ScreenshotEntity
 import com.example.data.local.ScreenshotStatus
 import com.example.data.media.MediaStoreScreenshotScanner
+import com.example.domain.scheduler.DueDeletionProcessor
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -50,6 +52,9 @@ class ScreenshotMonitorService : Service() {
     @Inject
     lateinit var overlayPopupManager: OverlayPopupManager
 
+    @Inject
+    lateinit var dueDeletionProcessor: DueDeletionProcessor
+
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var mediaObserver: ContentObserver? = null
 
@@ -59,6 +64,27 @@ class ScreenshotMonitorService : Service() {
         super.onCreate()
         startInForeground()
         registerMediaObserver()
+        watchScheduledDeletions()
+    }
+
+    private fun watchScheduledDeletions() {
+        serviceScope.launch {
+            dueDeletionProcessor.processDueDeletions(postNotificationIfNeeded = true)
+            screenshotDao.observeScheduledScreenshots().collectLatest { scheduled ->
+                val nextDeleteAt = scheduled
+                    .filter { it.status == ScreenshotStatus.SCHEDULED }
+                    .mapNotNull { it.deleteAt }
+                    .minOrNull() ?: return@collectLatest
+                while (true) {
+                    val remaining = nextDeleteAt - System.currentTimeMillis()
+                    if (remaining <= 0L) {
+                        dueDeletionProcessor.processDueDeletions(postNotificationIfNeeded = true)
+                        break
+                    }
+                    delay(minOf(remaining, 60_000L))
+                }
+            }
+        }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {

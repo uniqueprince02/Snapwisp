@@ -7,6 +7,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -40,6 +41,7 @@ import androidx.compose.material.icons.rounded.BookmarkAdded
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DeleteForever
+import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material.icons.rounded.PhotoLibrary
@@ -98,8 +100,12 @@ import kotlinx.coroutines.delay
 fun ScreenshotsScreen(
     screenshots: List<ScreenshotEntity>,
     mediaGranted: Boolean,
+    manageMediaGranted: Boolean,
+    canRequestManageMedia: Boolean,
     defaultDurationMinutes: Long,
     onRequestMedia: () -> Unit,
+    onRequestManageMedia: () -> Unit,
+    onCleanUpDue: () -> Unit,
     onRefresh: () -> Unit,
     onSetTimer: (List<ScreenshotEntity>, Long) -> Unit,
     onCancelTimer: (List<ScreenshotEntity>) -> Unit,
@@ -237,6 +243,74 @@ fun ScreenshotsScreen(
                             imageVector = Icons.Rounded.Refresh,
                             contentDescription = stringResource(R.string.screenshots_sync)
                         )
+                    }
+                }
+            }
+
+            val dueItemsCount = remember(screenshots, nowMs) {
+                screenshots.count { item ->
+                    item.status == ScreenshotStatus.PENDING_SYSTEM_DELETE ||
+                        (item.status == ScreenshotStatus.SCHEDULED &&
+                            item.deleteAt != null &&
+                            item.deleteAt <= nowMs)
+                }
+            }
+
+            if (dueItemsCount > 0 && !inSelectionMode) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 4.dp)
+                        .liquidGlassSurface(shape = RoundedCornerShape(22.dp), highlightAccent = true)
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.DeleteSweep,
+                        contentDescription = null,
+                        tint = glass.statusWarn,
+                        modifier = Modifier.size(22.dp)
+                    )
+                    Spacer(modifier = Modifier.width(10.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.due_cleanup_banner_title, dueItemsCount),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            text = stringResource(R.string.due_cleanup_banner_desc),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(8.dp))
+                    if (!manageMediaGranted && canRequestManageMedia) {
+                        Text(
+                            text = stringResource(R.string.banner_silent_cleanup_cta),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable { onRequestManageMedia() }
+                                .padding(horizontal = 8.dp, vertical = 6.dp)
+                                .testTag("due_enable_silent_button")
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                    }
+                    Button(
+                        onClick = onCleanUpDue,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = glass.highlightChipStart,
+                            contentColor = Color.White
+                        ),
+                        modifier = Modifier
+                            .minimumInteractiveComponentSize()
+                            .testTag("due_cleanup_now_button")
+                    ) {
+                        Text(stringResource(R.string.due_cleanup_banner_action))
                     }
                 }
             }
@@ -444,8 +518,14 @@ private fun ScreenshotGridCell(
                 )
         )
 
-        if (item.status == ScreenshotStatus.SCHEDULED && item.deleteAt != null) {
-            val badge = DurationFormatter.formatCountdown(item.deleteAt, nowMs)
+        val showTimerBadge = (item.status == ScreenshotStatus.SCHEDULED && item.deleteAt != null) ||
+            item.status == ScreenshotStatus.PENDING_SYSTEM_DELETE
+        if (showTimerBadge) {
+            val badge = when {
+                item.status == ScreenshotStatus.PENDING_SYSTEM_DELETE -> stringResource(R.string.due_cleanup_badge)
+                item.deleteAt != null -> DurationFormatter.formatCountdown(item.deleteAt, nowMs)
+                else -> stringResource(R.string.due_cleanup_badge)
+            }
             Row(
                 modifier = Modifier
                     .align(Alignment.TopStart)
@@ -560,10 +640,12 @@ private fun FullScreenScreenshotViewer(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
-                    val statusLine = if (current.status == ScreenshotStatus.SCHEDULED && current.deleteAt != null) {
-                        DurationFormatter.formatCountdown(current.deleteAt, nowMs)
-                    } else {
-                        stringResource(R.string.status_kept)
+                    val statusLine = when {
+                        current.status == ScreenshotStatus.PENDING_SYSTEM_DELETE ->
+                            stringResource(R.string.due_cleanup_badge)
+                        current.status == ScreenshotStatus.SCHEDULED && current.deleteAt != null ->
+                            DurationFormatter.formatCountdown(current.deleteAt, nowMs)
+                        else -> stringResource(R.string.status_kept)
                     }
                     Text(
                         text = statusLine,
@@ -611,7 +693,9 @@ private fun FullScreenScreenshotViewer(
                         onClick = { onSetTimer(current) },
                         modifier = Modifier.weight(1f)
                     )
-                    if (current.status == ScreenshotStatus.SCHEDULED) {
+                    if (current.status == ScreenshotStatus.SCHEDULED ||
+                        current.status == ScreenshotStatus.PENDING_SYSTEM_DELETE
+                    ) {
                         LiquidGlassChip(
                             label = stringResource(R.string.action_cancel_timer),
                             selected = false,

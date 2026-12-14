@@ -85,6 +85,10 @@
     <string name="action_delete_now">Delete Now</string>
     <string name="action_keep_forever">Keep Forever</string>
     <string name="status_kept">Kept</string>
+    <string name="due_cleanup_badge">Due</string>
+    <string name="due_cleanup_banner_title">%1$d due for cleanup</string>
+    <string name="due_cleanup_banner_desc">Tap Clean up to delete now, or enable silent cleanup for automatic deletion.</string>
+    <string name="due_cleanup_banner_action">Clean up</string>
     <string name="viewer_ocr_label">Recognized Text (On-Device)</string>
     <string name="viewer_no_text">No text indexed yet</string>
 

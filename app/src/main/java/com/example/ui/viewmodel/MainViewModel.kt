@@ -10,12 +10,14 @@ import com.example.data.local.AutoDismissBehavior
 import com.example.data.local.PreferencesRepository
 import com.example.data.local.ScreenshotDao
 import com.example.data.local.ScreenshotEntity
+import com.example.data.local.ScreenshotStatus
 import com.example.data.local.SnapwispPreferences
 import com.example.data.local.StatsEntity
 import com.example.data.media.DeletionResult
 import com.example.data.media.MediaStoreScreenshotScanner
 import com.example.data.media.OcrTextExtractor
 import com.example.domain.scheduler.DeletionScheduler
+import com.example.domain.scheduler.DueDeletionProcessor
 import com.example.domain.scheduler.DurationFormatter
 import com.example.service.ScreenshotMonitorService
 import com.example.ui.theme.ThemeMode
@@ -24,6 +26,7 @@ import com.example.util.PermissionHealthChecker
 import com.example.util.PermissionHealthState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -31,9 +34,11 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 enum class DateFilter {
@@ -61,6 +66,7 @@ class MainViewModel @Inject constructor(
     private val mediaStoreScanner: MediaStoreScreenshotScanner,
     private val ocrTextExtractor: OcrTextExtractor,
     private val deletionScheduler: DeletionScheduler,
+    private val dueDeletionProcessor: DueDeletionProcessor,
     val permissionChecker: PermissionHealthChecker
 ) : ViewModel() {
 
@@ -130,6 +136,28 @@ class MainViewModel @Inject constructor(
 
     init {
         refreshPermissionsAndMedia()
+        watchScheduledTimersInForeground()
+    }
+
+    private fun watchScheduledTimersInForeground() {
+        viewModelScope.launch {
+            screenshotDao.observeScheduledScreenshots().collectLatest { items ->
+                val nextDeleteAt = items
+                    .filter { it.status == ScreenshotStatus.SCHEDULED }
+                    .mapNotNull { it.deleteAt }
+                    .minOrNull() ?: return@collectLatest
+                while (true) {
+                    val remaining = nextDeleteAt - System.currentTimeMillis()
+                    if (remaining <= 0L) {
+                        withContext(Dispatchers.IO) {
+                            dueDeletionProcessor.processDueDeletions(postNotificationIfNeeded = true)
+                        }
+                        break
+                    }
+                    delay(minOf(remaining, 30_000L))
+                }
+            }
+        }
     }
 
     fun refreshPermissionsAndMedia() {
@@ -139,17 +167,39 @@ class MainViewModel @Inject constructor(
             if (currentHealth.mediaAccessGranted) {
                 mediaStoreScanner.syncAllScreenshots()
             }
-            if (currentHealth.manageMediaGranted) {
-                val pending = screenshotDao.getPendingSystemDeleteSync()
-                if (pending.isNotEmpty()) {
-                    deletionScheduler.enqueueImmediateWorker(pending.first().mediaStoreId)
-                }
+            withContext(Dispatchers.IO) {
+                dueDeletionProcessor.processDueDeletions(postNotificationIfNeeded = true)
+                deletionScheduler.rescheduleAllPending()
             }
             // Android 14+ AppOpsManager updates can lag slightly when returning from Settings
             delay(450L)
             val refreshed = permissionChecker.check()
             if (refreshed != _permissionHealth.value) {
                 _permissionHealth.value = refreshed
+                if (refreshed.manageMediaGranted && !currentHealth.manageMediaGranted) {
+                    withContext(Dispatchers.IO) {
+                        dueDeletionProcessor.processDueDeletions(postNotificationIfNeeded = true)
+                    }
+                }
+            }
+        }
+    }
+
+    fun cleanUpDueNow() {
+        viewModelScope.launch {
+            val outcome = withContext(Dispatchers.IO) {
+                dueDeletionProcessor.processDueDeletions(postNotificationIfNeeded = false)
+            }
+            if (outcome.pendingConfirmationItems.isNotEmpty()) {
+                val items = outcome.pendingConfirmationItems
+                val uris = items.mapNotNull { runCatching { Uri.parse(it.uri) }.getOrNull() }
+                val sender = mediaStoreScanner.buildBatchDeleteRequest(uris)
+                    ?: (mediaStoreScanner.deleteScreenshot(items.first().uri, items.first().sizeBytes)
+                        as? DeletionResult.RequiresConfirmation)?.intentSender
+                if (sender != null) {
+                    pendingConfirmItems = items
+                    _deleteConfirmEvents.emit(sender)
+                }
             }
         }
     }

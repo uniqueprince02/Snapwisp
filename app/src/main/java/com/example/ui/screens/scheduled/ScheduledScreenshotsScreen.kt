@@ -162,7 +162,7 @@ fun ScheduledScreenshotsScreen(
                                 )
                                 val countdown = item.deleteAt?.let {
                                     DurationFormatter.formatCountdown(it, nowMs)
-                                } ?: ""
+                                } ?: stringResource(R.string.due_cleanup_badge)
                                 Text(
                                     text = countdown,
                                     style = MaterialTheme.typography.labelMedium,
