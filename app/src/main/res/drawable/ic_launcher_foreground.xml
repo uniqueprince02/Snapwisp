@@ -1,8 +1,27 @@
-<?xml version="1.0" encoding="utf-8"?>
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item
-        android:width="66dp"
-        android:height="66dp"
-        android:drawable="@drawable/ic_snapwisp_icon_fg"
-        android:gravity="center" />
-</layer-list>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.62"
+        android:scaleY="0.62"
+        android:translateX="16.8"
+        android:translateY="13.7">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M38,24 H82 A8,8 0 0 1 90,32 V60 A8,8 0 0 1 82,68 H38 A8,8 0 0 1 30,60 V32 A8,8 0 0 1 38,24 Z" />
+        <path
+            android:fillAlpha="0.9"
+            android:fillColor="#FFFFFF"
+            android:pathData="M32,72 H38 A2,2 0 0 1 40,74 V80 A2,2 0 0 1 38,82 H32 A2,2 0 0 1 30,80 V74 A2,2 0 0 1 32,72 Z M44,72 H50 A2,2 0 0 1 52,74 V80 A2,2 0 0 1 50,82 H44 A2,2 0 0 1 42,80 V74 A2,2 0 0 1 44,72 Z M56,72 H62 A2,2 0 0 1 64,74 V80 A2,2 0 0 1 62,82 H56 A2,2 0 0 1 54,80 V74 A2,2 0 0 1 56,72 Z M68,72 H74 A2,2 0 0 1 76,74 V80 A2,2 0 0 1 74,82 H68 A2,2 0 0 1 66,80 V74 A2,2 0 0 1 68,72 Z M80,72 H86 A2,2 0 0 1 88,74 V80 A2,2 0 0 1 86,82 H80 A2,2 0 0 1 78,80 V74 A2,2 0 0 1 80,72 Z" />
+        <path
+            android:fillAlpha="0.6"
+            android:fillColor="#FFFFFF"
+            android:pathData="M32,84 H38 A2,2 0 0 1 40,86 V92 A2,2 0 0 1 38,94 H32 A2,2 0 0 1 30,92 V86 A2,2 0 0 1 32,84 Z M56,84 H62 A2,2 0 0 1 64,86 V92 A2,2 0 0 1 62,94 H56 A2,2 0 0 1 54,92 V86 A2,2 0 0 1 56,84 Z M80,84 H86 A2,2 0 0 1 88,86 V92 A2,2 0 0 1 86,94 H80 A2,2 0 0 1 78,92 V86 A2,2 0 0 1 80,84 Z" />
+        <path
+            android:fillAlpha="0.35"
+            android:fillColor="#FFFFFF"
+            android:pathData="M44,96 H50 A2,2 0 0 1 52,98 V104 A2,2 0 0 1 50,106 H44 A2,2 0 0 1 42,104 V98 A2,2 0 0 1 44,96 Z M68,96 H74 A2,2 0 0 1 76,98 V104 A2,2 0 0 1 74,106 H68 A2,2 0 0 1 66,104 V98 A2,2 0 0 1 68,96 Z" />
+    </group>
+</vector>

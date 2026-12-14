@@ -4,25 +4,24 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
     <group
-        android:scaleX="2.5"
-        android:scaleY="2.5"
-        android:translateX="24"
-        android:translateY="24">
-        <path
-            android:fillColor="#00000000"
-            android:pathData="M4.2,8.5V5.7A1.5,1.5 0,0 1,5.7 4.2H8.5M15.5,4.2H18.3A1.5,1.5 0,0 1,19.8 5.7V8.5M19.8,15.5V18.3A1.5,1.5 0,0 1,18.3 19.8H15.5M8.5,19.8H5.7A1.5,1.5 0,0 1,4.2 18.3V15.5"
-            android:strokeWidth="1.6"
-            android:strokeColor="#FFFFFF"
-            android:strokeLineCap="round"
-            android:strokeLineJoin="round" />
+        android:scaleX="0.62"
+        android:scaleY="0.62"
+        android:translateX="16.8"
+        android:translateY="13.7">
         <path
             android:fillColor="#FFFFFF"
-            android:pathData="M13.8,7.3C15.1,9.9 15.5,12.5 14.4,14.6C13.5,16.3 11.4,17.0 9.7,16.0C8.1,15.1 7.6,13.0 8.5,11.2C9.3,9.7 11.4,8.7 13.8,7.3Z" />
+            android:pathData="M38,24 H82 A8,8 0 0 1 90,32 V60 A8,8 0 0 1 82,68 H38 A8,8 0 0 1 30,60 V32 A8,8 0 0 1 38,24 Z" />
         <path
+            android:fillAlpha="0.9"
             android:fillColor="#FFFFFF"
-            android:pathData="M16.2,8.18A0.65,0.65 0,1 0,16.2 9.48A0.65,0.65 0,1 0,16.2 8.18Z" />
+            android:pathData="M32,72 H38 A2,2 0 0 1 40,74 V80 A2,2 0 0 1 38,82 H32 A2,2 0 0 1 30,80 V74 A2,2 0 0 1 32,72 Z M44,72 H50 A2,2 0 0 1 52,74 V80 A2,2 0 0 1 50,82 H44 A2,2 0 0 1 42,80 V74 A2,2 0 0 1 44,72 Z M56,72 H62 A2,2 0 0 1 64,74 V80 A2,2 0 0 1 62,82 H56 A2,2 0 0 1 54,80 V74 A2,2 0 0 1 56,72 Z M68,72 H74 A2,2 0 0 1 76,74 V80 A2,2 0 0 1 74,82 H68 A2,2 0 0 1 66,80 V74 A2,2 0 0 1 68,72 Z M80,72 H86 A2,2 0 0 1 88,74 V80 A2,2 0 0 1 86,82 H80 A2,2 0 0 1 78,80 V74 A2,2 0 0 1 80,72 Z" />
         <path
+            android:fillAlpha="0.6"
             android:fillColor="#FFFFFF"
-            android:pathData="M17.35,6.88A0.4,0.4 0,1 0,17.35 7.68A0.4,0.4 0,1 0,17.35 6.88Z" />
+            android:pathData="M32,84 H38 A2,2 0 0 1 40,86 V92 A2,2 0 0 1 38,94 H32 A2,2 0 0 1 30,92 V86 A2,2 0 0 1 32,84 Z M56,84 H62 A2,2 0 0 1 64,86 V92 A2,2 0 0 1 62,94 H56 A2,2 0 0 1 54,92 V86 A2,2 0 0 1 56,84 Z M80,84 H86 A2,2 0 0 1 88,86 V92 A2,2 0 0 1 86,94 H80 A2,2 0 0 1 78,92 V86 A2,2 0 0 1 80,84 Z" />
+        <path
+            android:fillAlpha="0.35"
+            android:fillColor="#FFFFFF"
+            android:pathData="M44,96 H50 A2,2 0 0 1 52,98 V104 A2,2 0 0 1 50,106 H44 A2,2 0 0 1 42,104 V98 A2,2 0 0 1 44,96 Z M68,96 H74 A2,2 0 0 1 76,98 V104 A2,2 0 0 1 74,106 H68 A2,2 0 0 1 66,104 V98 A2,2 0 0 1 68,96 Z" />
     </group>
 </vector>
