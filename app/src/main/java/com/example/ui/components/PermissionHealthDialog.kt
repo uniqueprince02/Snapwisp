@@ -125,6 +125,9 @@ fun PermissionHealthDialog(
                 )
             }
 
+            val showManageRestrictedHint = !health.manageMediaGranted &&
+                health.canRequestManageMedia &&
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
             PermissionHealthRow(
                 icon = Icons.Rounded.DeleteSweep,
                 title = if (health.manageMediaGranted) {
@@ -134,12 +137,15 @@ fun PermissionHealthDialog(
                 },
                 description = when {
                     health.manageMediaGranted -> stringResource(R.string.silent_delete_on_desc)
+                    showManageRestrictedHint -> stringResource(R.string.perm_manage_media_restricted_desc)
                     health.canRequestManageMedia -> stringResource(R.string.silent_delete_off_desc)
                     else -> stringResource(R.string.silent_delete_legacy_desc)
                 },
                 granted = health.manageMediaGranted,
                 canFix = !health.manageMediaGranted && health.canRequestManageMedia,
                 onFix = onRequestManageMedia,
+                secondaryActionLabel = if (showManageRestrictedHint) stringResource(R.string.perm_app_info) else null,
+                onSecondaryAction = if (showManageRestrictedHint) onOpenAppInfo else null,
                 testTag = "health_row_silent_delete"
             )
 

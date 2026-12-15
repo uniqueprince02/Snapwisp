@@ -46,6 +46,7 @@
     <string name="perm_media_desc">आपकी गैलरी से स्क्रीनशॉट पहचानें और दिखाएँ।</string>
     <string name="perm_manage_media_title">साइलेंट क्लीनअप सक्षम करें</string>
     <string name="perm_manage_media_desc">बिना सिस्टम प्रॉम्प्ट के समय समाप्त स्क्रीनशॉट अपने आप हटाएँ।</string>
+    <string name="perm_manage_media_restricted_desc">बिना पुष्टि पूछे स्वतः हटाने के लिए आवश्यक है। Android 14+ पर यदि स्विच लॉक है: App Info खोलें, ऊपर दाईं ओर ⋮ पर टैप करें, Allow restricted settings चुनें, फिर मीडिया प्रबंधन चालू करें।</string>
     <string name="perm_overlay_title">अन्य ऐप्स के ऊपर दिखाएँ</string>
     <string name="perm_overlay_desc">स्क्रीनशॉट लेने के तुरंत बाद टाइमर पॉपअप दिखाएँ।</string>
     <string name="perm_overlay_restricted_desc">Android 14+ पर यदि स्विच लॉक है: App Info खोलें, ऊपर दाईं ओर ⋮ पर टैप करें, Allow restricted settings चुनें, फिर Display over other apps चालू करें।</string>

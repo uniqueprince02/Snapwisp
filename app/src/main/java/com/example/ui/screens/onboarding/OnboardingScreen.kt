@@ -333,10 +333,16 @@ fun OnboardingScreen(
                                 textAlign = TextAlign.Center
                             )
 
-                            if (current.key == "overlay" && !current.isGranted && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                            if ((current.key == "overlay" || current.key == "manage_media") &&
+                                !current.isGranted &&
+                                Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                            ) {
                                 Spacer(modifier = Modifier.height(14.dp))
                                 Text(
-                                    text = stringResource(R.string.perm_overlay_restricted_desc),
+                                    text = stringResource(
+                                        if (current.key == "overlay") R.string.perm_overlay_restricted_desc
+                                        else R.string.perm_manage_media_restricted_desc
+                                    ),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     textAlign = TextAlign.Center

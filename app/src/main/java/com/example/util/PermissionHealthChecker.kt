@@ -34,12 +34,13 @@ data class PermissionHealthState(
         get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
     val coreIssueCount: Int
-        get() = listOf(
+        get() = listOfNotNull(
             mediaAccessGranted,
             overlayGranted,
             notificationsGranted,
             batteryExempted,
-            exactAlarmGranted
+            exactAlarmGranted,
+            manageMediaGranted.takeIf { canRequestManageMedia }
         ).count { !it }
 
     val allCoreGranted: Boolean get() = coreIssueCount == 0
@@ -61,7 +62,7 @@ class PermissionHealthChecker @Inject constructor(
 
         val manageMediaGranted = when {
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> MediaStore.canManageMedia(context)
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q -> false
+            Build.VERSION.SDK_INT == Build.VERSION_CODES.R -> false
             else -> ContextCompat.checkSelfPermission(
                 context,
                 Manifest.permission.WRITE_EXTERNAL_STORAGE
@@ -134,6 +135,12 @@ class PermissionHealthChecker @Inject constructor(
             Settings.ACTION_REQUEST_MANAGE_MEDIA,
             Uri.parse("package:${context.packageName}")
         )
+    } else {
+        appDetailsIntent()
+    }
+
+    fun manageMediaListSettingsIntent(): Intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        Intent(Settings.ACTION_REQUEST_MANAGE_MEDIA)
     } else {
         appDetailsIntent()
     }

@@ -256,7 +256,7 @@ fun ScreenshotsScreen(
                 }
             }
 
-            if (dueItemsCount > 0 && !inSelectionMode) {
+            if (dueItemsCount > 0 && !manageMediaGranted && !inSelectionMode) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()

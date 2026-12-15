@@ -159,11 +159,15 @@ fun SnapwispRoot(
         Unit
     }
     val onRequestManageMedia = {
-        runCatching {
+        val launchedScoped = runCatching {
             settingsLauncher.launch(viewModel.permissionChecker.manageMediaSettingsIntent())
-        }.onFailure {
-            runCatching {
-                settingsLauncher.launch(viewModel.permissionChecker.appDetailsIntent())
+        }.isSuccess
+        if (!launchedScoped) {
+            val launchedList = runCatching {
+                settingsLauncher.launch(viewModel.permissionChecker.manageMediaListSettingsIntent())
+            }.isSuccess
+            if (!launchedList) {
+                onOpenAppInfo()
             }
         }
         Unit
@@ -255,6 +259,7 @@ fun SnapwispRoot(
                             onOpenScheduled = { navController.navigate(ScheduledRoute) },
                             onOpenPermissions = { showPermissionDialog = true },
                             onRequestManageMedia = onRequestManageMedia,
+                            onOpenAppInfo = onOpenAppInfo,
                             onOpenSettings = { navController.navigate(SettingsRoute) },
                             bottomContentPadding = bottomBarReserve
                         )

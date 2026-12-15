@@ -46,6 +46,7 @@
     <string name="perm_media_desc">ನಿಮ್ಮ ಗ್ಯಾಲರಿಯಿಂದ ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳನ್ನು ಗುರುತಿಸಿ ತೋರಿಸಿ.</string>
     <string name="perm_manage_media_title">ನೇರ ಸ್ವಚ್ಛತೆ ಸಕ್ರಿಯಗೊಳಿಸಿ</string>
     <string name="perm_manage_media_desc">ಸಿಸ್ಟಮ್ ಪ್ರಾಂಪ್ಟ್ ಇಲ್ಲದೆ ಸಮಯ ಮೀರಿದ ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳನ್ನು ಅಳಿಸಿ.</string>
+    <string name="perm_manage_media_restricted_desc">ಅನುಮೋದನೆ ಕೇಳದೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಅಳಿಸಲು ಇದು ಅಗತ್ಯವಿದೆ. Android 14+ ನಲ್ಲಿ ಸ್ವಿಚ್ ಲಾಕ್ ಆಗಿದ್ದರೆ: App Info ತೆರೆಯಿರಿ, ಮೇಲಿನ ಬಲಭಾಗದ ⋮ ಒತ್ತಿ Allow restricted settings ಆಯ್ಕೆಮಾಡಿ, ನಂತರ ಮೀಡಿಯಾ ನಿರ್ವಹಣೆ ಸಕ್ರಿಯಗೊಳಿಸಿ.</string>
     <string name="perm_overlay_title">ಇತರ ಆ್ಯಪ್‌ಗಳ ಮೇಲೆ ತೋರಿಸಿ</string>
     <string name="perm_overlay_desc">ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತೆಗೆದ ತಕ್ಷಣ ಟೈಮರ್ ಪಾಪ್‌ಅಪ್ ತೋರಿಸಿ.</string>
     <string name="perm_overlay_restricted_desc">Android 14+ ನಲ್ಲಿ ಸ್ವಿಚ್ ಲಾಕ್ ಆಗಿದ್ದರೆ: App Info ತೆರೆಯಿರಿ, ಮೇಲಿನ ಬಲಭಾಗದ ⋮ ಒತ್ತಿ Allow restricted settings ಆಯ್ಕೆಮಾಡಿ, ನಂತರ Display over other apps ಸಕ್ರಿಯಗೊಳಿಸಿ.</string>

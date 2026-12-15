@@ -85,6 +85,7 @@ fun HomeScreen(
     onOpenScheduled: () -> Unit,
     onOpenPermissions: () -> Unit,
     onRequestManageMedia: () -> Unit,
+    onOpenAppInfo: () -> Unit,
     onOpenSettings: () -> Unit,
     bottomContentPadding: androidx.compose.ui.unit.Dp
 ) {
@@ -158,7 +159,7 @@ fun HomeScreen(
             // Banner: Enable silent cleanup (when MANAGE_MEDIA is missing on Android 12+)
             if (health.canRequestManageMedia && !health.manageMediaGranted) {
                 item {
-                    Row(
+                    Column(
                         modifier = Modifier
                             .fillMaxWidth()
                             .testTag("banner_enable_silent_cleanup")
@@ -170,50 +171,75 @@ fun HomeScreen(
                                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 onRequestManageMedia()
                             }
-                            .padding(16.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                            .padding(16.dp)
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .size(44.dp)
-                                .clip(CircleShape)
-                                .background(glass.statusWarn.copy(alpha = 0.18f)),
-                            contentAlignment = Alignment.Center
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Icon(
-                                imageVector = Icons.Rounded.DeleteSweep,
-                                contentDescription = null,
-                                tint = glass.statusWarn
-                            )
+                            Box(
+                                modifier = Modifier
+                                    .size(44.dp)
+                                    .clip(CircleShape)
+                                    .background(glass.statusWarn.copy(alpha = 0.18f)),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.DeleteSweep,
+                                    contentDescription = null,
+                                    tint = glass.statusWarn
+                                )
+                            }
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = stringResource(R.string.banner_silent_cleanup_title),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Text(
+                                    text = stringResource(
+                                        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+                                            R.string.perm_manage_media_restricted_desc
+                                        } else {
+                                            R.string.banner_silent_cleanup_desc
+                                        }
+                                    ),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Button(
+                                onClick = {
+                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    onRequestManageMedia()
+                                },
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = glass.highlightChipStart,
+                                    contentColor = Color.White
+                                ),
+                                modifier = Modifier
+                                    .minimumInteractiveComponentSize()
+                                    .testTag("banner_enable_silent_cleanup_button")
+                            ) {
+                                Text(stringResource(R.string.banner_silent_cleanup_cta))
+                            }
                         }
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = stringResource(R.string.banner_silent_cleanup_title),
-                                style = MaterialTheme.typography.titleMedium,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                            Text(
-                                text = stringResource(R.string.banner_silent_cleanup_desc),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Button(
-                            onClick = {
-                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                onRequestManageMedia()
-                            },
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = glass.highlightChipStart,
-                                contentColor = Color.White
-                            ),
-                            modifier = Modifier
-                                .minimumInteractiveComponentSize()
-                                .testTag("banner_enable_silent_cleanup_button")
-                        ) {
-                            Text(stringResource(R.string.banner_silent_cleanup_cta))
+                        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(top = 6.dp),
+                                horizontalArrangement = Arrangement.End
+                            ) {
+                                androidx.compose.material3.TextButton(
+                                    onClick = onOpenAppInfo,
+                                    modifier = Modifier.minimumInteractiveComponentSize()
+                                ) {
+                                    Text(stringResource(R.string.perm_app_info))
+                                }
+                            }
                         }
                     }
                 }

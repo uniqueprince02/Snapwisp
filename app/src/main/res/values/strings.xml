@@ -46,6 +46,7 @@
     <string name="perm_media_desc">Detect and display screenshots from your gallery.</string>
     <string name="perm_manage_media_title">Enable silent cleanup</string>
     <string name="perm_manage_media_desc">Delete expired screenshots automatically without system prompts.</string>
+    <string name="perm_manage_media_restricted_desc">Required for automatic deletion without approval prompts. On Android 14+, if the switch is locked: open App Info, tap ⋮ (top right), choose Allow restricted settings, then enable Media management.</string>
     <string name="perm_overlay_title">Display Over Other Apps</string>
     <string name="perm_overlay_desc">Show the quick timer popup right after you take a screenshot.</string>
     <string name="perm_overlay_restricted_desc">On Android 14+, if the switch is locked: open App Info, tap ⋮ (top right), choose Allow restricted settings, then enable Display over other apps.</string>

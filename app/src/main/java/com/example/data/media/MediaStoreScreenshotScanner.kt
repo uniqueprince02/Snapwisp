@@ -1,13 +1,16 @@
 package com.example.data.media
 
+import android.Manifest
 import android.app.RecoverableSecurityException
 import android.content.ContentResolver
 import android.content.ContentUris
 import android.content.Context
 import android.content.IntentSender
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.MediaStore
+import androidx.core.content.ContextCompat
 import com.example.data.local.ScreenshotDao
 import com.example.data.local.ScreenshotEntity
 import com.example.data.local.ScreenshotStatus
@@ -139,7 +142,11 @@ class MediaStoreScreenshotScanner @Inject constructor(
     fun canDeleteSilently(): Boolean {
         return when {
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> MediaStore.canManageMedia(context)
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q -> false
+            Build.VERSION.SDK_INT == Build.VERSION_CODES.R -> false
+            Build.VERSION.SDK_INT == Build.VERSION_CODES.Q -> ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.WRITE_EXTERNAL_STORAGE
+            ) == PackageManager.PERMISSION_GRANTED
             else -> true
         }
     }
